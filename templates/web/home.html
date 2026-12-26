@@ -1,0 +1,194 @@
+{% extends "base.html" %}
+
+{% block title %}LIIIAL · Tecnología inteligente para la sociedad{% endblock %}
+{% block description %}Laboratorio de Inteligencia Artificial (LIIIAL): PielSegura, Dra, investigación en energía y ciberseguridad, y proyectos en pruebas como Emoción y EnergIAR.{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{{ url_for('static', filename='css/web.css') }}">{% endblock %}
+{% block body_class %}page-home{% endblock %}
+
+{% block content %}
+<section class="hero">
+  <div class="container hero__inner">
+    <p class="eyebrow"><span class="eyebrow__dot"></span> Laboratorio de Inteligencia Artificial (LIIIAL)</p>
+    <h1>Tecnología inteligente <span class="text-brand">para la sociedad.</span></h1>
+    <p class="hero__lead">
+      La Inteligencia Artificial (IA) es el presente y debe ser nuestro asistente.
+      Desarrollemos y apliquemos la tecnología existente para cuidar la salud,
+      fortalecer la seguridad de la información y aprovechar mejor la energía.
+    </p>
+    <div class="hero__actions">
+      <a class="btn btn--primary btn--large" href="{{ url_for('dra.pielsegura') }}" target="_blank" rel="noopener noreferrer">Pruebe PielSegura<span class="sr-only"> (se abre en una ventana nueva)</span></a>
+      <a class="btn btn--secondary btn--large" href="{{ url_for('intro.home') }}" target="_blank" rel="noopener noreferrer">Aprenda ciberseguridad<span class="sr-only"> (se abre en una ventana nueva)</span></a>
+    </div>
+    <ul class="hero__facts">
+      <li>Sin registro</li>
+      <li>Software libre</li>
+      <li>Hecho en Ecuador</li>
+    </ul>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <p class="eyebrow">Demostraciones</p>
+    <h2>Herramientas para probar hoy</h2>
+    <p class="section__lead">Dos demostraciones del laboratorio y una ruta educativa para proteger su vida digital.</p>
+
+    <div class="card-grid">
+      <article class="card">
+        <p class="card__tag">Salud · IA</p>
+        <h3>PielSegura</h3>
+        <p>
+          Detección temprana del cáncer de piel en lunares. Suba una o dos fotos
+          y reciba una orientación educativa con el método ABCDE.
+        </p>
+        <p class="card__note">Estado: demostración</p>
+        <a class="card__link" href="{{ url_for('dra.pielsegura') }}" target="_blank" rel="noopener noreferrer">Pruebe PielSegura<span class="sr-only"> (se abre en una ventana nueva)</span></a>
+      </article>
+
+      <article class="card">
+        <p class="card__tag">Salud · IA</p>
+        <h3>Dra</h3>
+        <p>
+          Analizador educativo de imágenes de lunares. Un modelo de Inteligencia
+          Artificial estima si la lesión parece benigna o si conviene revisarla.
+        </p>
+        <p class="card__note">Estado: prototipo</p>
+        <a class="card__link" href="{{ url_for('dra.dra') }}" target="_blank" rel="noopener noreferrer">Pruebe Dra<span class="sr-only"> (se abre en una ventana nueva)</span></a>
+      </article>
+
+      <article class="card">
+        <p class="card__tag">Ciberseguridad</p>
+        <h3>Intro</h3>
+        <p>
+          Ruta breve para personas y micro-negocios: contraseñas fuertes,
+          actualizaciones y mensajes falsos. Sin registro y a su ritmo.
+        </p>
+        <p class="card__note">Silensial · 45 minutos</p>
+        <a class="card__link" href="{{ url_for('intro.home') }}" target="_blank" rel="noopener noreferrer">Empiece la ruta<span class="sr-only"> (se abre en una ventana nueva)</span></a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section section--alt">
+  <div class="container">
+    <p class="eyebrow">Investigación en curso</p>
+    <h2>Proyectos en pruebas</h2>
+    <p class="section__lead">
+      Emoción y EnergIAR están en etapa de pruebas y prueba de concepto. Si le
+      interesan, quiere colaborar o desea financiar su desarrollo, escríbanos:
+      su mensaje ayuda a decidir el siguiente paso.
+    </p>
+
+    <div class="card-grid">
+      <article class="card">
+        <p class="card__tag">Clasificación de texto · IA</p>
+        <h3>Emoción</h3>
+        <p>
+          Aplicación para detectar la emoción o el sentimiento de un texto.
+          Clasifica entre varias categorías, como alegría o enojo, y puede
+          aplicarse en atención al cliente, psicología y educación.
+        </p>
+        <p class="card__note">Estado: en pruebas</p>
+        <a class="card__link" href="mailto:{{ contact_email }}?subject={{ 'Colaborar o financiar Emoción'|urlencode }}">Colabore o financie Emoción</a>
+      </article>
+
+      <article class="card">
+        <p class="card__tag">Energía renovable · IA</p>
+        <h3>EnergIAR</h3>
+        <p>
+          Investigación sobre detección de anomalías en el campo de la energía
+          renovable: mantenimiento de activos e identificación temprana de
+          fallas.
+        </p>
+        <p class="card__note">Estado: en prueba de concepto</p>
+        <a class="card__link" href="mailto:{{ contact_email }}?subject={{ 'Colaborar o financiar EnergIAR'|urlencode }}">Colabore o financie EnergIAR</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container two-col">
+    <div>
+      <p class="eyebrow">Investigación</p>
+      <h2>Líneas de investigación</h2>
+      <ul class="check-list">
+        <li><strong>Aprendizaje automático.</strong></li>
+        <li><strong>Aprendizaje profundo.</strong></li>
+        <li><strong>Visión por computadora.</strong> Detección de objetos y clasificación de imágenes.</li>
+        <li><strong>Clasificación de texto.</strong></li>
+      </ul>
+    </div>
+    <div>
+      <p class="eyebrow">Aplicación</p>
+      <h2>Áreas de aplicación</h2>
+      <p>Nuestro objetivo científico es contribuir en la atención de los retos del mundo real.</p>
+      <ul class="check-list">
+        <li><strong>Salud.</strong> Imágenes médicas para detectar enfermedades.</li>
+        <li><strong>Industria.</strong> Prognosis y detección de anomalías.</li>
+        <li><strong>Energía.</strong> Mantenimiento de activos e identificación de anomalías.</li>
+        <li><strong>Ciberseguridad.</strong> Educación y buenas prácticas para personas y negocios.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="section section--alt">
+  <div class="container">
+    <p class="eyebrow">Cómo elegimos</p>
+    <h2>Criterios de investigación y uso de tecnología</h2>
+    <ul class="pill-list">
+      <li><strong>Software libre.</strong> Código abierto o acceso gratuito.</li>
+      <li><strong>Eficiencia computacional.</strong> Recursos moderados y medibles.</li>
+      <li><strong>Escalabilidad.</strong> Soluciones que pueden crecer con la necesidad.</li>
+      <li><strong>Modularidad.</strong> Piezas claras que se pueden mantener y compartir.</li>
+    </ul>
+
+    <div class="cta-panel">
+      <div>
+        <h2>¿Quiere conocer más o colaborar?</h2>
+        <p>Escríbanos y con gusto conversamos sobre investigación, demostraciones o capacitación.</p>
+      </div>
+      <a class="btn btn--primary" href="mailto:{{ contact_email }}">Escríbanos</a>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <p class="eyebrow">Comunidad</p>
+    <h2>Nos acompañan</h2>
+    <ul class="partners">
+      <li>
+        <a href="https://www.instagram.com/silensial/" target="_blank" rel="noopener noreferrer">
+          <img src="{{ url_for('static', filename='images/web/partners/silensial.png') }}" alt="Silensial" height="44" loading="lazy">
+          <span class="sr-only"> (se abre en una ventana nueva)</span>
+        </a>
+      </li>
+      <li>
+        <a href="https://www.instagram.com/clinica_lat/" target="_blank" rel="noopener noreferrer">
+          <img src="{{ url_for('static', filename='images/web/partners/clinica-lat.png') }}" alt="ClínicaLat" height="56" loading="lazy">
+          <span class="sr-only"> (se abre en una ventana nueva)</span>
+        </a>
+      </li>
+      <li>
+        <a href="https://t.me/ecumarca" target="_blank" rel="noopener noreferrer">
+          <img src="{{ url_for('static', filename='images/web/partners/ecumarca.png') }}" alt="EcuMarca" height="44" loading="lazy">
+          <span class="sr-only"> (se abre en una ventana nueva)</span>
+        </a>
+      </li>
+      <li>
+        <a href="https://t.me/energiar" target="_blank" rel="noopener noreferrer">
+          <img src="{{ url_for('static', filename='images/web/partners/energiar.png') }}" alt="EnergIAR" height="32" loading="lazy">
+          <span class="sr-only"> (se abre en una ventana nueva)</span>
+        </a>
+      </li>
+    </ul>
+    <p class="partners__cta">
+      ¿Su organización quiere apoyar estas iniciativas?
+      <a href="mailto:{{ contact_email }}">Escríbanos para ser patrocinador</a>.
+    </p>
+  </div>
+</section>
+{% endblock %}

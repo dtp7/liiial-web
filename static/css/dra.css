@@ -1,0 +1,243 @@
+/* Estilos de las demostraciones PielSegura y Dra. */
+
+.tool-hero {
+  background: linear-gradient(180deg, #ffffff 0%, #f2f4ff 100%);
+  border-bottom: 1px solid var(--border);
+  padding: clamp(2.25rem, 5vw, 3.75rem) 0 clamp(1.75rem, 4vw, 2.75rem);
+}
+
+.tool-hero__lead {
+  max-width: 42rem;
+  color: var(--muted);
+  font-size: 1.05rem;
+  margin-bottom: 0;
+}
+
+.tool-layout {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1.25rem;
+  align-items: start;
+}
+
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: clamp(1.25rem, 3vw, 1.75rem);
+  box-shadow: var(--shadow);
+}
+
+.panel h2 {
+  font-size: 1.25rem;
+  margin-bottom: 0.9rem;
+}
+
+.panel--result {
+  background: #fbfcff;
+}
+
+.form-stack {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.field-label {
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--ink);
+}
+
+.file-input {
+  width: 100%;
+  font-family: inherit;
+  font-size: 0.92rem;
+  padding: 0.55rem;
+  border: 1px dashed var(--brand);
+  border-radius: var(--radius-sm);
+  background: var(--brand-soft);
+  color: var(--ink);
+}
+
+.file-input::file-selector-button {
+  font-family: inherit;
+  font-weight: 700;
+  font-size: 0.88rem;
+  margin-right: 0.75rem;
+  padding: 0.5rem 0.9rem;
+  border: 0;
+  border-radius: 999px;
+  background: var(--brand);
+  color: #fff;
+  cursor: pointer;
+}
+
+.form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.field-note {
+  margin: 0.9rem 0 0;
+  color: var(--muted);
+  font-size: 0.86rem;
+}
+
+.alert {
+  margin-bottom: 1rem;
+  padding: 0.8rem 1rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.92rem;
+  border: 1px solid var(--border);
+}
+
+.alert--error {
+  background: var(--danger-bg);
+  border-color: #f3c0c0;
+  color: var(--danger);
+}
+
+.alert--warning {
+  background: var(--warning-bg);
+  border-color: #f0d3a1;
+  color: var(--warning);
+}
+
+.disclosure {
+  margin-top: 1rem;
+}
+
+.disclosure summary {
+  cursor: pointer;
+  font-weight: 700;
+  color: var(--brand);
+  border-radius: 6px;
+}
+
+.disclosure summary:hover {
+  color: var(--brand-dark);
+}
+
+.disclosure[open] summary {
+  margin-bottom: 0.75rem;
+}
+
+.disclosure p,
+.disclosure li {
+  font-size: 0.92rem;
+  color: #2a3048;
+}
+
+.info-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1.25rem;
+  align-items: start;
+}
+
+.info-grid .disclosure {
+  margin-top: 0;
+}
+
+.info-list {
+  padding-left: 1.15rem;
+  display: grid;
+  gap: 0.4rem;
+}
+
+/* Resultados */
+.results-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+}
+
+.result-card {
+  position: relative;
+  margin: 0;
+  padding: 1rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+}
+
+.result-card--benign {
+  border-left: 5px solid var(--success);
+}
+
+.result-card--review {
+  border-left: 5px solid var(--danger);
+}
+
+.result-card__image {
+  display: block;
+  width: 100%;
+  max-width: 320px;
+  height: auto;
+  border-radius: 8px;
+  margin: 0.75rem 0;
+  background: var(--bg);
+}
+
+.result-card p {
+  margin: 0;
+  font-size: 0.9rem;
+  color: #2a3048;
+}
+
+.badge {
+  display: inline-block;
+  padding: 0.28rem 0.7rem;
+  border-radius: 999px;
+  color: #fff;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.badge--benign {
+  background: var(--success);
+}
+
+.badge--review {
+  background: var(--danger);
+}
+
+.disclaimer {
+  margin: 1.25rem 0 0;
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 0.84rem;
+}
+
+/* Tabla ABCDE */
+.table-wrap {
+  overflow-x: auto;
+}
+
+.abcde-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+.abcde-table th,
+.abcde-table td {
+  text-align: left;
+  padding: 0.55rem 0.65rem;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+
+.abcde-table thead th {
+  background: var(--brand-soft);
+  color: var(--brand-dark);
+}
+
+@media (max-width: 480px) {
+  .form-actions .btn {
+    width: 100%;
+  }
+}

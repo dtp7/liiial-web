@@ -1,0 +1,321 @@
+{
+  "slug": "actualizaciones",
+  "number": 2,
+  "title": "Software actualizado",
+  "short_title": "Actualizaciones",
+  "description": "Cierre las puertas que los atacantes conocen. Mantenga sus equipos al día sin complicaciones y elimine lo que ya no usa.",
+  "icon": "refresh",
+  "accent": "amber",
+  "duration": 15,
+  "outcomes": [
+    "Explicar por qué una actualización de seguridad es importante.",
+    "Activar y aplicar actualizaciones en celular, computadora y navegador.",
+    "Reconocer software sin soporte y limpiar apps o permisos innecesarios."
+  ],
+  "lessons": [
+    {
+      "slug": "por-que-actualizar",
+      "title": "Actualizar es cerrar la puerta",
+      "tab_title": "Por qué actualizar",
+      "duration": 5,
+      "objective": "Entender qué es una vulnerabilidad y por qué los parches de seguridad no son opcionales.",
+      "recap": "Las actualizaciones no solo agregan funciones: tapan fallas que los atacantes ya conocen.",
+      "sections": [
+        {
+          "heading": "Una falla es una puerta abierta",
+          "paragraphs": [
+            "Todo software tiene errores. Algunos permiten que un atacante entre sin contraseña, lea archivos o ejecute programas. Los fabricantes publican actualizaciones para cerrar esas fallas.",
+            "Actualizar no se trata de tener lo más nuevo. Se trata de cerrar agujeros que ya son conocidos. Los atacantes escanean internet buscando versiones viejas porque saben por dónde entrar."
+          ],
+          "bullets": [
+            "Una actualización de seguridad corrige vulnerabilidades.",
+            "Una actualización de funciones agrega mejoras, pero también puede incluir parches.",
+            "Un equipo sin actualizar es más fácil de atacar aunque tenga antivirus."
+          ]
+        },
+        {
+          "heading": "El costo de no actualizar",
+          "paragraphs": [
+            "En 2017, el ransomware WannaCry afectó a más de 200.000 equipos en unos 150 países, incluidos hospitales. Muchos no tenían el parche que Microsoft había publicado meses antes.",
+            "No hace falta ser un banco: un negocio pequeño con una computadora de facturación sin parches puede perder sus archivos o pagar un rescate."
+          ],
+          "callout": {
+            "tone": "warning",
+            "title": "El antivirus no reemplaza los parches",
+            "text": "Los parches cierran la puerta. El antivirus intenta detectar al intruso cuando ya está cerca."
+          }
+        },
+        {
+          "heading": "El software sin soporte también es una puerta abierta",
+          "paragraphs": [
+            "Cuando un sistema deja de recibir parches, las fallas nuevas ya no se corrigen. Windows 10 terminó su soporte general el 14 de octubre de 2025. Las actualizaciones de seguridad extendidas para consumidores siguen disponibles hasta el 12 de octubre de 2027, pero son un puente temporal: planifique la migración a Windows 11, a una distribución GNU/Linux como Canaima GNU/Linux, o a otro sistema operativo con soporte. Lo mismo aplica a teléfonos Android antiguos y aplicaciones abandonadas."
+          ],
+          "bullets": [
+            "Windows 10: si el equipo cumple los requisitos, actualice a Windows 11; si no, considere una distribución GNU/Linux (por ejemplo, Canaima GNU/Linux) o presupueste un reemplazo. No lo deje sin parches.",
+            "Android o iPhone: use versiones que todavía reciban parches de seguridad.",
+            "Aplicaciones sin actualizaciones desde hace años: busque una alternativa.",
+            "Routers, cámaras y equipos de punto de venta: firmware actualizado o reemplazo."
+          ],
+          "callout": {
+            "tone": "info",
+            "title": "No necesita lo último",
+            "text": "Necesita algo que todavía reciba seguridad. Un equipo viejo sin soporte es más riesgoso que un equipo sencillo actualizado."
+          }
+        }
+      ],
+      "checklist": {
+        "title": "Pruébelo ahora (5 minutos)",
+        "items": [
+          "Abra Ajustes > Actualización en su celular y en su computadora.",
+          "Anote si hay actualizaciones pendientes.",
+          "Identifique un dispositivo que ya no reciba soporte.",
+          "Confirme que su navegador se actualiza automáticamente."
+        ]
+      },
+      "takeaways": [
+        "Las actualizaciones tapan fallas que los atacantes ya conocen.",
+        "El antivirus no reemplaza los parches de seguridad.",
+        "El software sin soporte es un riesgo, aunque todavía funcione."
+      ]
+    },
+    {
+      "slug": "como-actualizar-sin-miedo",
+      "title": "Cómo actualizar sin miedo (y sin perder tiempo)",
+      "tab_title": "Actualizar sin miedo",
+      "duration": 5,
+      "objective": "Activar actualizaciones automáticas y aplicarlas en un momento seguro para su negocio.",
+      "recap": "Actualice desde Ajustes o la tienda oficial, con batería, Wi-Fi y una copia de seguridad. No desde enlaces que llegan por mensaje.",
+      "sections": [
+        {
+          "heading": "Active las actualizaciones automáticas",
+          "paragraphs": [
+            "La forma más fácil de estar al día es no tener que acordarse. Active las actualizaciones automáticas y reinicie cuando el sistema lo pida."
+          ],
+          "steps": [
+            "Computadora: Windows Update o la actualización de software de su sistema.",
+            "Celular: actualizaciones del sistema y de la tienda de aplicaciones.",
+            "Navegador: deje activa la actualización automática y reinícielo al menos una vez por semana.",
+            "Apps del negocio: active la actualización automática en la tienda oficial.",
+            "Router: revise el firmware desde el panel del fabricante o consulte a su proveedor de internet."
+          ],
+          "callout": {
+            "tone": "tip",
+            "title": "Reiniciar también es actualizar",
+            "text": "Muchas actualizaciones solo terminan de instalarse al reiniciar. Programe un reinicio semanal fuera del horario de atención."
+          }
+        },
+        {
+          "heading": "Actualice en un momento seguro",
+          "bullets": [
+            "Haga una copia de seguridad antes de una actualización grande.",
+            "Conecte el cargador y use una red Wi-Fi confiable.",
+            "No apague el equipo ni cierre la tapa durante el proceso.",
+            "Para el sistema de facturación o el punto de venta, consulte al proveedor y hágalo al cierre.",
+            "Después de actualizar, abra sus apps importantes y verifique que funcionen."
+          ],
+          "callout": {
+            "tone": "warning",
+            "title": "No actualice en plena venta",
+            "text": "Un reinicio inesperado en el momento de cobrar puede costarle clientes. Programe la actualización al cierre y ten un plan B."
+          }
+        },
+        {
+          "heading": "Cuidado con las falsas actualizaciones",
+          "paragraphs": [
+            "Los atacantes imitan avisos de actualización para que instale malware. Un mensaje de WhatsApp, una ventana que dice que su reproductor está desactualizado o un enlace en un correo no son canales oficiales."
+          ],
+          "bullets": [
+            "Actualice solo desde Ajustes o la tienda oficial de su dispositivo.",
+            "No instale programas “crackeados” ni activadores: suelen incluir malware.",
+            "Desconfíe de “optimizadores” milagrosos y de limpiadores que piden permisos excesivos.",
+            "Una actualización real no le pide pagar en una página extraña ni instalar algo por WhatsApp."
+          ],
+          "callout": {
+            "tone": "warning",
+            "title": "La urgencia es una señal de alarma",
+            "text": "Si una ventana le apura o le asusta para actualizar, cierre todo y hágalo desde Ajustes."
+          }
+        },
+        {
+          "heading": "Después de actualizar",
+          "bullets": [
+            "Reinicie y revise que el navegador y sus apps abran bien.",
+            "Compruebe que la banca en línea y el sistema de facturación funcionen.",
+            "Libere espacio si el equipo quedó lento.",
+            "Elimine los archivos de instalación que ya no necesite.",
+            "Si algo falla, restaure la copia de seguridad o contacte al soporte oficial."
+          ],
+          "callout": {
+            "tone": "info",
+            "title": "Una copia que no se ha probado no cuenta",
+            "text": "De vez en cuando intente restaurar un archivo de su copia de seguridad. Así sabrá que funciona antes de necesitarla de verdad."
+          }
+        }
+      ],
+      "checklist": {
+        "title": "Pruébelo ahora (10 minutos)",
+        "items": [
+          "Active actualizaciones automáticas en su celular y computadora.",
+          "Revise que el navegador esté al día.",
+          "Haga una copia de sus archivos importantes.",
+          "Programe un reinicio semanal fuera del horario de atención.",
+          "Confirme que sus apps del negocio siguen funcionando."
+        ]
+      },
+      "takeaways": [
+        "Las actualizaciones automáticas evitan que tenga que acordarse.",
+        "Actualice en un momento seguro y con copia de seguridad.",
+        "Las actualizaciones solo se instalan desde canales oficiales."
+      ]
+    },
+    {
+      "slug": "limpieza-digital",
+      "title": "Menos apps, menos riesgo",
+      "tab_title": "Limpieza digital",
+      "duration": 5,
+      "objective": "Eliminar software y permisos innecesarios, y proteger los datos antes de borrar o regalar un equipo.",
+      "recap": "Cada app que no usa sigue teniendo permisos. Desinstale, revoque accesos y cierre sesiones viejas.",
+      "sections": [
+        {
+          "heading": "Cada app que no usa sigue siendo una puerta",
+          "paragraphs": [
+            "Las aplicaciones que olvidaste pueden seguir accediendo a contactos, ubicación, micrófono o cámara. Algunas dejan de recibir actualizaciones y se vuelven un blanco fácil."
+          ],
+          "bullets": [
+            "Apps que no usó en los últimos tres meses.",
+            "Permisos que no tienen sentido para la función de la app.",
+            "Extensiones del navegador que no reconoces.",
+            "Cuentas viejas en sitios que ya no usa.",
+            "Dispositivos antiguos que siguen con su sesión abierta."
+          ]
+        },
+        {
+          "heading": "Limpieza de 15 minutos",
+          "steps": [
+            "Desinstale tres apps que no usó en los últimos tres meses.",
+            "Revise los permisos de las que sí usa y quite ubicación, contactos o micrófono si no son necesarios.",
+            "Elimine extensiones del navegador que no reconozca.",
+            "Cierre sesión en dispositivos que ya no usa.",
+            "Elimine cuentas viejas que ya no necesita, empezando por las que tienen datos sensibles.",
+            "Reinicie y revise que todo funcione."
+          ],
+          "callout": {
+            "tone": "tip",
+            "title": "Cuidado con los limpiadores",
+            "text": "No use apps “limpiadoras” o “optimizadoras” de dudosa reputación. Suelen pedir permisos excesivos y no ayudan tanto como prometen."
+          }
+        },
+        {
+          "heading": "Antes de borrar: proteja lo importante",
+          "bullets": [
+            "Haga una copia de fotos, documentos y datos del negocio.",
+            "Compruebe que la copia se puede abrir y restaurar.",
+            "No borre facturas, contabilidad u otros registros que deba conservar; consulte a su contador.",
+            "Si va a regalar o vender un equipo, restablézcalo de fábrica y cierre todas las sesiones.",
+            "Retire la tarjeta SIM y la memoria externa antes de deshacerse del dispositivo."
+          ],
+          "callout": {
+            "tone": "warning",
+            "title": "Borrar no es lo mismo que cerrar sesión",
+            "text": "Desinstalar una app no siempre elimina su cuenta. Entre al sitio del servicio y solicite el cierre de la cuenta si ya no la usará."
+          }
+        },
+        {
+          "heading": "El equipo del negocio",
+          "bullets": [
+            "Use un usuario distinto para cada persona en la computadora compartida.",
+            "Retire las cuentas de exempleados y cambie las contraseñas compartidas.",
+            "Revise qué apps instaló el personal y si las necesitan.",
+            "Mantenga el Wi-Fi de invitados separado del de caja y facturación.",
+            "Haga un inventario simple de equipos, apps y accesos del negocio."
+          ]
+        }
+      ],
+      "checklist": {
+        "title": "Pruébelo ahora (10 minutos)",
+        "items": [
+          "Elija un dispositivo y desinstale dos apps que no use.",
+          "Revise los permisos de tres apps.",
+          "Cierre sesión en un dispositivo viejo.",
+          "Anote qué cuentas debe eliminar este mes."
+        ]
+      },
+      "takeaways": [
+        "Las apps y permisos que no usa siguen siendo un riesgo.",
+        "Antes de borrar, haga y pruebe una copia de seguridad.",
+        "En el negocio, cada persona debe tener su propio usuario y acceso."
+      ]
+    }
+  ],
+  "quiz": {
+    "title": "Evaluación de actualizaciones",
+    "pass_score": 80,
+    "questions": [
+      {
+        "id": "a1",
+        "lesson": "por-que-actualizar",
+        "prompt": "¿Para qué sirve una actualización de seguridad?",
+        "options": [
+          "Para corregir fallas que un atacante podría aprovechar.",
+          "Para que el equipo tenga más colores.",
+          "Para aumentar la velocidad de internet.",
+          "Para eliminar la necesidad de usar contraseñas."
+        ],
+        "correct": 0,
+        "explanation": "Las actualizaciones de seguridad corrigen vulnerabilidades conocidas. Sin ellas, el equipo queda expuesto aunque tenga antivirus."
+      },
+      {
+        "id": "a2",
+        "lesson": "como-actualizar-sin-miedo",
+        "prompt": "Le llega un mensaje: “Actualiza tu banca aquí para evitar el bloqueo” con un enlace. ¿Qué hace?",
+        "options": [
+          "Abrir el enlace rápido para no perder la cuenta.",
+          "Reenviar el mensaje a un amigo para preguntar.",
+          "Instalar la actualización que indique el mensaje.",
+          "Entrar a la app oficial o llamar al banco; no usar el enlace."
+        ],
+        "correct": 3,
+        "explanation": "Las actualizaciones se hacen desde la app oficial o la tienda del dispositivo. Un enlace recibido por mensaje puede llevar a una página falsa."
+      },
+      {
+        "id": "a3",
+        "lesson": "por-que-actualizar",
+        "prompt": "Su computadora con Windows 10 ya no recibe soporte general. ¿Cuál es la acción más segura?",
+        "options": [
+          "No hacer nada: mientras encienda, está bien.",
+          "Migrar a un sistema soportado o usar actualizaciones extendidas mientras planifica el cambio.",
+          "Usar solo el antivirus y seguir igual.",
+          "Instalar una versión no oficial para que parezca más nueva."
+        ],
+        "correct": 1,
+        "explanation": "Un sistema sin parches acumula vulnerabilidades. Hay que migrar a una versión soportada o cubrirlo con actualizaciones extendidas mientras se planifica el cambio."
+      },
+      {
+        "id": "a4",
+        "lesson": "limpieza-digital",
+        "prompt": "¿Qué hace con una app que no usa desde hace meses?",
+        "options": [
+          "Dejarla instalada: no molesta.",
+          "Darle todos los permisos para que funcione mejor.",
+          "Desinstalarla y revisar si su cuenta sigue activa.",
+          "Moverla a otra carpeta y ya."
+        ],
+        "correct": 2,
+        "explanation": "Una app sin uso puede seguir con permisos y datos. Desinstalarla y cerrar su cuenta reduce la superficie de riesgo."
+      },
+      {
+        "id": "a5",
+        "lesson": "como-actualizar-sin-miedo",
+        "prompt": "¿Cuál es un buen momento para instalar una actualización grande?",
+        "options": [
+          "Al cierre, con batería, Wi-Fi y una copia de seguridad.",
+          "En plena venta del día, para no esperar.",
+          "Sin batería y con mala conexión.",
+          "Cuando un mensaje desconocido envía un instalador."
+        ],
+        "correct": 0,
+        "explanation": "Actualice en un momento seguro, con energía, conexión confiable y una copia de seguridad. Para el punto de venta, coordine con su proveedor."
+      }
+    ]
+  }
+}

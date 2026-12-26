@@ -1,0 +1,21 @@
+{% from "intro/_macros.html" import icon, logo %}
+<header class="guide-header">
+  <svg class="guide-header__triangles" viewBox="0 0 200 200" fill="none" aria-hidden="true" focusable="false">
+    <path d="M100 24 10 180 190 180Z" vector-effect="non-scaling-stroke"></path>
+    <path class="guide-header__triangles-accent" d="M100 189 91 204.6 109 204.6Z" vector-effect="non-scaling-stroke"></path>
+  </svg>
+  <div class="guide-header__brand">
+    {{ logo() }}
+    <span class="brand__text"><small>Intro</small></span>
+  </div>
+  <p class="eyebrow">{{ eyebrow }}</p>
+  <h1>{{ heading }}</h1>
+  <p class="guide-header__intro">{{ intro }}</p>
+  <p class="guide-header__cta">
+    {{ icon("spark") }}
+    <span>
+      <strong>Siga a Silensial</strong> y reciba consejos y recordatorios:
+      {% for link in social_links %}<a href="{{ link.href }}" target="_blank" rel="noopener noreferrer">{{ link.name }}: {{ link.handle }}</a>{% if not loop.last %} · {% endif %}{% endfor %}
+    </span>
+  </p>
+</header>

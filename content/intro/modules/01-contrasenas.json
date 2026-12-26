@@ -1,0 +1,389 @@
+{
+  "slug": "contrasenas",
+  "number": 1,
+  "title": "Contraseñas fuertes",
+  "short_title": "Contraseñas",
+  "description": "Deje de usar la misma clave para todo. Aprenda a crear contraseñas que pueda recordar y que nadie más pueda adivinar.",
+  "icon": "key",
+  "accent": "green",
+  "duration": 15,
+  "outcomes": [
+    "Reconocer una contraseña débil y crear una frase de acceso larga.",
+    "Evitar la reutilización y saber qué hacer si una contraseña se filtra.",
+    "Priorizar sus cuentas y protegerlas con verificación en dos pasos."
+  ],
+  "lessons": [
+    {
+      "slug": "como-se-ve-una-contrasena-fuerte",
+      "title": "Cómo se ve una contraseña fuerte",
+      "tab_title": "Contraseña fuerte",
+      "duration": 5,
+      "objective": "Reconocer una contraseña débil y crear una frase de acceso larga, única y fácil de recordar.",
+      "recap": "Una contraseña fuerte es larga, única y no se puede adivinar. La longitud importa más que los símbolos raros.",
+      "sections": [
+        {
+          "heading": "Longitud: la diferencia que sí se nota",
+          "paragraphs": [
+            "Una contraseña fuerte no es la que tiene más símbolos, sino la que es más difícil de adivinar. La longitud es lo que más ayuda: cada carácter adicional multiplica las combinaciones posibles.",
+            "Para una cuenta importante, apunta a 16 caracteres o más. Una frase de cuatro palabras al azar suele ser más fácil de recordar y más difícil de romper que algo como “P@ssw0rd2026”."
+          ],
+          "bullets": [
+            "Evite datos personales: nombres, cédula, cumpleaños, teléfono o el nombre de su negocio.",
+            "Evite secuencias: 123456, qwerty, abc123 o fechas.",
+            "No basta con cambiar una letra: “Contraseña1” y “Contraseña2” son igual de débiles.",
+            "Los símbolos ayudan, pero no reemplazan la longitud."
+          ],
+          "callout": {
+            "tone": "tip",
+            "title": "Regla práctica",
+            "text": "16 caracteres o más para el correo y la banca. Una contraseña distinta para cada cuenta."
+          }
+        },
+        {
+          "heading": "La frase de acceso (passphrase)",
+          "paragraphs": [
+            "Elija tres o cuatro palabras que no tengan relación entre sí y únelas con guiones. Agrega un número o un símbolo en una posición que pueda recordar. El resultado es largo y raro, pero usted lo puede memorizar."
+          ],
+          "steps": [
+            "Piense en cuatro palabras concretas y sin relación: objetos, animales o lugares.",
+            "Únalas con guiones. Una frase larga es más segura que una palabra corta con símbolos.",
+            "Agregue un número que no sea una fecha importante.",
+            "No use la misma frase en dos cuentas."
+          ],
+          "callout": {
+            "tone": "warning",
+            "title": "Los ejemplos no son sus contraseñas",
+            "text": "Las frases que aparecen en esta lección son solo para aprender. Invente las suyas y no las repita en otros sitios."
+          }
+        },
+        {
+          "heading": "Lo que los atacantes prueban primero",
+          "paragraphs": [
+            "Los delincuentes no adivinan al azar: usan listas de contraseñas filtradas, nombres, fechas y patrones de teclado. Si su contraseña aparece en una lista, la probarán en todos sus servicios."
+          ],
+          "compare": {
+            "weak": {
+              "title": "Débil",
+              "items": [
+                "Carlos1990",
+                "MiNegocio2026!",
+                "12345678",
+                "qwertyuiop"
+              ]
+            },
+            "strong": {
+              "title": "Más fuerte",
+              "items": [
+                "Una frase de 4 palabras al azar",
+                "16 caracteres o más",
+                "Única para cada cuenta",
+                "Guardada en un gestor de contraseñas"
+              ]
+            }
+          },
+          "callout": {
+            "tone": "info",
+            "title": "La mejor contraseña es la que no se memoriza",
+            "text": "Un gestor de contraseñas puede generar claves largas y únicas, y rellenarlas por usted. Solo necesita recordar una contraseña maestra."
+          }
+        }
+      ],
+      "checklist": {
+        "title": "Pruébelo ahora (5 minutos)",
+        "items": [
+          "Elija su correo principal como la primera cuenta a proteger.",
+          "Cree una frase de acceso con cuatro palabras al azar y 16 caracteres o más.",
+          "No la escriba en un chat ni en una nota sin protección.",
+          "Si usa un gestor de contraseñas, guárdela allí."
+        ]
+      },
+      "takeaways": [
+        "La longitud y la aleatoriedad importan más que los símbolos.",
+        "Una frase de cuatro palabras al azar es fácil de recordar y difícil de adivinar.",
+        "Nunca use datos personales ni patrones de teclado."
+      ]
+    },
+    {
+      "slug": "no-reutilizar",
+      "title": "No las reutilice, no las comparta, no las escriba",
+      "tab_title": "No reutilizar contraseñas",
+      "duration": 6,
+      "objective": "Entender por qué una contraseña distinta por cuenta es clave y cómo guardar sus claves de forma segura.",
+      "recap": "Si usa la misma contraseña en dos sitios y uno se filtra, los delincuentes pueden entrar a los demás.",
+      "sections": [
+        {
+          "heading": "Una llave para cada puerta",
+          "paragraphs": [
+            "Reutilizar contraseñas es como usar la misma llave en su casa, su negocio y el banco. Si alguien copia una, abre todas las puertas.",
+            "Los atacantes toman correos y contraseñas de filtraciones y las prueban automáticamente en cientos de sitios. A esto se le llama relleno de credenciales o “credential stuffing”."
+          ],
+          "bullets": [
+            "Use una contraseña única para cada cuenta, sobre todo en correo, banca y redes del negocio.",
+            "Si comparte una cuenta con otra persona, cámbiela y cree cuentas individuales.",
+            "No use la misma contraseña cambiando solo el nombre del sitio: los programas también lo detectan."
+          ],
+          "callout": {
+            "tone": "warning",
+            "title": "Su correo es la llave maestra",
+            "text": "Con acceso a su correo, un atacante puede restablecer casi todas sus otras cuentas. Protéjalo primero."
+          }
+        },
+        {
+          "heading": "¿Se filtró su contraseña?",
+          "paragraphs": [
+            "Una filtración ocurre cuando un sitio expone o pierde el control de su base de datos. No significa que haya hecho algo mal. Lo importante es actuar rápido y no repetir la misma contraseña."
+          ],
+          "steps": [
+            "Cambie la contraseña del servicio afectado por una nueva y única.",
+            "Si la usaba en otros sitios, cámbiela también allí.",
+            "Cierre las sesiones abiertas en otros dispositivos.",
+            "Active la verificación en dos pasos.",
+            "Revise movimientos y mensajes sospechosos durante los días siguientes."
+          ],
+          "callout": {
+            "tone": "info",
+            "title": "¿Cómo saber si su correo aparece en una filtración?",
+            "text": "Puede consultarlo en haveibeenpwned.com. Es un servicio externo: si lo usa, tenga en cuenta que su correo se consulta allí. También puede pedir ayuda a Silensial."
+          }
+        },
+        {
+          "heading": "Compartir es entregar la llave",
+          "paragraphs": [
+            "Ningún banco, soporte técnico, entidad pública o jefe legítimo le pedirá su contraseña ni un código de verificación por chat, correo o llamada. Si alguien necesita trabajar en una cuenta, debe tener su propio acceso."
+          ],
+          "bullets": [
+            "No envíe contraseñas por WhatsApp, correo o notas de voz.",
+            "No anote contraseñas en papeles a la vista del público.",
+            "En computadoras compartidas, use un usuario distinto para cada persona.",
+            "Use el acceso delegado que ofrecen las plataformas en lugar de compartir su cuenta."
+          ],
+          "callout": {
+            "tone": "tip",
+            "title": "Para su negocio",
+            "text": "Si un colaborador gestiona redes o facturación, cree una cuenta para esa persona y desactívela el día en que deje de trabajar con usted."
+          }
+        },
+        {
+          "heading": "Dónde guardarlas de verdad",
+          "paragraphs": [
+            "Un gestor de contraseñas es una caja fuerte cifrada. Recuerdas una sola contraseña maestra y el gestor crea y completa contraseñas largas y únicas. Opciones de código abierto: Bitwarden y KeePassXC. Los gestores de los navegadores también sirven si mantiene bien protegido el dispositivo."
+          ],
+          "bullets": [
+            "La contraseña maestra debe ser larga, única y no usarse en ningún otro sitio.",
+            "Active la verificación en dos pasos también en el gestor.",
+            "Guarde los códigos de recuperación impresos en un lugar seguro.",
+            "No guarde la contraseña maestra dentro del mismo gestor."
+          ],
+          "links": [
+            {
+              "label": "Bitwarden",
+              "href": "https://bitwarden.com/"
+            },
+            {
+              "label": "KeePassXC",
+              "href": "https://keepassxc.org/"
+            }
+          ]
+        },
+        {
+          "heading": "Verificación en dos pasos (2FA)",
+          "paragraphs": [
+            "Con 2FA, además de la contraseña necesita un segundo código o una llave física. Si alguien roba su contraseña, todavía no puede entrar."
+          ],
+          "bullets": [
+            "Prefiera una app autenticadora (Aegis, Ente Auth, Google Authenticator o Microsoft Authenticator) antes que un código por SMS.",
+            "Para cuentas críticas, una llave física de seguridad es aún mejor.",
+            "Guarde los códigos de recuperación en papel y en un lugar protegido.",
+            "Nunca comparta un código de 6 dígitos, aunque la persona diga ser del banco.",
+            "Si recibe una aprobación que no pidió, rechácela y cambie su contraseña."
+          ],
+          "callout": {
+            "tone": "warning",
+            "title": "Un código inesperado es una alarma",
+            "text": "Si le llega un código que no pidió, alguien ya tiene su contraseña. Cámbiela de inmediato."
+          }
+        }
+      ],
+      "checklist": {
+        "title": "Pruébelo ahora (10 minutos)",
+        "items": [
+          "Elija tres cuentas importantes: correo, banca y redes del negocio.",
+          "Verifique que cada una tenga una contraseña distinta.",
+          "Active la verificación en dos pasos en al menos una.",
+          "Guarde los códigos de recuperación en un lugar seguro.",
+          "Si aún no tiene gestor de contraseñas, instale uno de código abierto."
+        ]
+      },
+      "takeaways": [
+        "Una filtración en un sitio no debe abrir las puertas de los demás.",
+        "Nunca comparta contraseñas ni códigos de verificación.",
+        "Un gestor de contraseñas + 2FA reduce casi todo el riesgo de robo de cuentas."
+      ]
+    },
+    {
+      "slug": "patrones-y-prioridades",
+      "title": "Patrones y prioridades: proteja primero lo importante",
+      "tab_title": "Patrones y prioridades",
+      "duration": 5,
+      "objective": "Ordenar sus cuentas por importancia, reconocer patrones predecibles y aplicar un sistema simple de protección.",
+      "recap": "No todas las cuentas valen lo mismo. Empiece por el correo, la banca y las cuentas del negocio.",
+      "sections": [
+        {
+          "heading": "Ordene sus cuentas en tres niveles",
+          "paragraphs": [
+            "Proteja primero las cuentas que pueden abrir las demás o mover dinero. Así aprovecha su tiempo donde de verdad importa."
+          ],
+          "steps": [
+            "Nivel 1, críticas: correo principal, banca en línea, billeteras digitales, cuentas del negocio y redes sociales del negocio.",
+            "Nivel 2, importantes: compras, delivery, suscripciones y almacenamiento en la nube.",
+            "Nivel 3, ocasionales: foros, juegos y promociones."
+          ],
+          "bullets": [
+            "Nivel 1: contraseña única y larga + 2FA + códigos de recuperación guardados.",
+            "Nivel 2: contraseñas únicas generadas por el gestor y 2FA cuando esté disponible.",
+            "Nivel 3: contraseñas únicas generadas. Nunca reutilices una del nivel 1."
+          ]
+        },
+        {
+          "heading": "Patrones que los delincuentes ya conocen",
+          "paragraphs": [
+            "Cambiar la “a” por “@” o agregar el año al final no vuelve segura una contraseña. Los atacantes conocen esas reglas y las incluyen en sus programas."
+          ],
+          "bullets": [
+            "Nombre + año: “Carlos1990” o “Silensial2026”.",
+            "La palabra “contraseña” con un símbolo: “Contraseña!”.",
+            "Patrones de teclado: qwerty, asdf, 1234.",
+            "La misma base en todos los sitios con pequeños cambios.",
+            "Frases famosas, letras de canciones o datos que publicas en redes."
+          ],
+          "callout": {
+            "tone": "warning",
+            "title": "Si se adivina mirando sus redes, no es segura",
+            "text": "Los cumpleaños, mascotas, nombres de hijos y lugares que publica son pistas para un atacante."
+          }
+        },
+        {
+          "heading": "Un sistema simple que sí funciona",
+          "paragraphs": [
+            "No necesita memorizar cincuenta contraseñas. Necesita un sistema que pueda repetir sin esfuerzo."
+          ],
+          "steps": [
+            "Instale un gestor y cree una contraseña maestra con una frase de cuatro o más palabras.",
+            "Deje que el gestor genere contraseñas de 20 caracteres para cada cuenta.",
+            "Active 2FA en las cuentas críticas.",
+            "Guarde los códigos de recuperación en papel, en un lugar seguro.",
+            "Revise una vez al año: cuentas viejas, dispositivos y accesos."
+          ],
+          "callout": {
+            "tone": "tip",
+            "title": "La combinación ganadora",
+            "text": "Correo principal con una frase larga que pueda recordar + 2FA. El resto de contraseñas, generadas y guardadas en el gestor."
+          }
+        },
+        {
+          "heading": "Contraseñas en un micro-negocio",
+          "paragraphs": [
+            "Cuando varias personas usan el mismo correo o la misma cuenta de redes, nadie sabe quién hizo qué. Además, cuando alguien deja el negocio, el acceso sigue abierto."
+          ],
+          "bullets": [
+            "Una cuenta y contraseña por persona. Nada de “la clave del local” compartida.",
+            "Use acceso delegado para redes sociales y facturación cuando la plataforma lo permita.",
+            "Desactive accesos el mismo día en que termina la relación laboral.",
+            "Cambie la contraseña del Wi-Fi si la compartió con expersonas o clientes.",
+            "No use la cuenta personal del dueño para todo el negocio."
+          ],
+          "callout": {
+            "tone": "warning",
+            "title": "Si todos comparten una contraseña",
+            "text": "Cámbiela hoy y asigne cuentas individuales. Es más fácil de lo que parece y evita problemas mayores."
+          }
+        }
+      ],
+      "checklist": {
+        "title": "Pruébelo ahora (5 minutos)",
+        "items": [
+          "Haga una lista de sus cinco cuentas más importantes.",
+          "Marque cuáles tienen contraseña única, 2FA y códigos de recuperación guardados.",
+          "Elija una para mejorar hoy.",
+          "Agende una revisión anual en su calendario."
+        ]
+      },
+      "takeaways": [
+        "Correo y banca primero: son las cuentas que abren las demás.",
+        "Los patrones predecibles no son seguridad, aunque parezcan complejos.",
+        "En un negocio, cada persona debe tener su propia cuenta y acceso."
+      ]
+    }
+  ],
+  "quiz": {
+    "title": "Evaluación de contraseñas",
+    "pass_score": 80,
+    "questions": [
+      {
+        "id": "c1",
+        "lesson": "como-se-ve-una-contrasena-fuerte",
+        "prompt": "¿Cuál de estas opciones es más difícil de adivinar para un atacante?",
+        "options": [
+          "Verano2026",
+          "girasol-mochila-tortuga-27",
+          "Carlos1990",
+          "P@ssw0rd"
+        ],
+        "correct": 1,
+        "explanation": "Una frase larga de palabras sin relación es mucho más difícil de adivinar que una palabra con símbolos o un dato personal. Recuerde inventar la suya y no reutilizar el ejemplo."
+      },
+      {
+        "id": "c2",
+        "lesson": "no-reutilizar",
+        "prompt": "Usó la misma contraseña en su correo y en una tienda en línea. La tienda sufre una filtración (robo o exposición de datos). ¿Qué puede pasar?",
+        "options": [
+          "Nada, porque la tienda no tiene acceso a su correo.",
+          "Solo pueden comprar en la tienda con su cuenta.",
+          "El atacante puede probar esa misma contraseña en su correo y en otros sitios.",
+          "El banco cambia su contraseña automáticamente."
+        ],
+        "correct": 2,
+        "explanation": "Los atacantes reutilizan las credenciales filtradas en otros servicios. Por eso cada cuenta necesita una contraseña única."
+      },
+      {
+        "id": "c3",
+        "lesson": "no-reutilizar",
+        "prompt": "¿Qué hace si un servicio le avisa que su contraseña apareció en una filtración?",
+        "options": [
+          "Cambiarla por una nueva y única, cerrar sesiones y activar 2FA.",
+          "Esperar unos días para ver si pasa algo.",
+          "Agregar un número al final de la misma contraseña.",
+          "Compartirla con un técnico para que la revise."
+        ],
+        "correct": 0,
+        "explanation": "Hay que reemplazarla por una contraseña nueva, única, cerrar las sesiones abiertas y activar la verificación en dos pasos."
+      },
+      {
+        "id": "c4",
+        "lesson": "patrones-y-prioridades",
+        "prompt": "Un compañero le pide por WhatsApp la contraseña del correo del negocio para “enviar una factura”. ¿Qué hace?",
+        "options": [
+          "Se la daría si es alguien de confianza.",
+          "La compartiría y la cambiaría después.",
+          "Le enviaría solo la mitad de la contraseña.",
+          "No la comparte: la otra persona debe usar su propia cuenta o un acceso delegado."
+        ],
+        "correct": 3,
+        "explanation": "Las contraseñas no se comparten. Para trabajar en equipo se usan cuentas individuales o accesos delegados que se pueden retirar cuando sea necesario."
+      },
+      {
+        "id": "c5",
+        "lesson": "patrones-y-prioridades",
+        "prompt": "¿Cuál cuenta conviene proteger primero con 2FA?",
+        "options": [
+          "La cuenta de una tienda de ropa.",
+          "Un foro de videojuegos.",
+          "El correo principal.",
+          "Una app de recetas."
+        ],
+        "correct": 2,
+        "explanation": "El correo principal es la llave maestra: desde allí se pueden restablecer casi todas las demás cuentas."
+      }
+    ]
+  }
+}

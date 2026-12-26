@@ -1,0 +1,211 @@
+{% extends "intro/base.html" %}
+{% from "intro/_macros.html" import icon %}
+
+{% block title %}Intro {{ module.number }}.{{ lesson_number }}: {{ lesson.tab_title|default(lesson.title) }} · Silensial{% endblock %}
+{% block body_class %}page-lesson page-module--{{ module.accent }}{% endblock %}
+
+{% block content %}
+<nav class="breadcrumbs" aria-label="Ruta de navegación">
+  <a href="{{ url_for('intro.home') }}">Intro</a>
+  <span aria-hidden="true">/</span>
+  <a href="{{ url_for('intro.module_detail', module_slug=module.slug) }}">Módulo {{ module.number }}</a>
+  <span aria-hidden="true">/</span>
+  <span>Lección {{ lesson_number }}</span>
+</nav>
+
+<article class="lesson">
+  <header class="lesson-header">
+    <div class="lesson-header__meta">
+      <span class="pill pill--{{ module.accent }}">{{ module.short_title }}</span>
+      <span>Lección {{ lesson_number }} de {{ lesson_total }}</span>
+      <span>{{ icon("clock") }} {{ lesson.duration }} min</span>
+      {% if status == "done" %}
+        <span class="mini-status mini-status--done">{{ icon("check") }} Vista</span>
+      {% elif status == "skipped" %}
+        <span class="mini-status mini-status--skipped">Omitida</span>
+      {% endif %}
+    </div>
+    <h1>{{ lesson.title }}</h1>
+    <div class="objective-box">
+      <span class="objective-box__icon">{{ icon("target") }}</span>
+      <div>
+        <p class="objective-box__label">Al terminar esta lección podrá</p>
+        <p>{{ lesson.objective }}</p>
+      </div>
+    </div>
+    <div class="recap-box">
+      <span class="recap-box__label">{{ icon("spark") }} Lo esencial en 20 segundos</span>
+      <p>{{ lesson.recap }}</p>
+    </div>
+  </header>
+
+  <div class="lesson-body">
+    {% for section in lesson.sections %}
+      <section class="lesson-section">
+        <h2>{{ section.heading }}</h2>
+
+        {% for paragraph in section.paragraphs %}
+          <p>{{ paragraph }}</p>
+        {% endfor %}
+
+        {% if section.steps %}
+          <ol class="steps">
+            {% for step in section.steps %}
+              <li><span class="steps__num">{{ loop.index }}</span><span>{{ step }}</span></li>
+            {% endfor %}
+          </ol>
+        {% endif %}
+
+        {% if section.bullets %}
+          <ul class="bullet-list">
+            {% for bullet in section.bullets %}
+              <li>{{ icon("check") }} <span>{{ bullet }}</span></li>
+            {% endfor %}
+          </ul>
+        {% endif %}
+
+        {% if section.compare %}
+          <div class="compare">
+            <div class="compare__card compare__card--weak">
+              <span class="compare__label">{{ icon("alert") }} {{ section.compare.weak.title }}</span>
+              <ul>
+                {% for item in section.compare.weak["items"] %}
+                  <li>{{ item }}</li>
+                {% endfor %}
+              </ul>
+            </div>
+            <div class="compare__card compare__card--strong">
+              <span class="compare__label">{{ icon("check") }} {{ section.compare.strong.title }}</span>
+              <ul>
+                {% for item in section.compare.strong["items"] %}
+                  <li>{{ item }}</li>
+                {% endfor %}
+              </ul>
+            </div>
+          </div>
+        {% endif %}
+
+        {% if section.cases %}
+          <div class="case-stack">
+            {% for case in section.cases %}
+              <details class="case">
+                <summary>
+                  <span class="case__channel">{{ case.channel }}</span>
+                  <span class="case__from">{{ case.from }}</span>
+                  <span class="case__toggle">Ver análisis</span>
+                </summary>
+                <div class="case__body">
+                  <blockquote>{{ case.message }}</blockquote>
+                  <div class="case__analysis">
+                    <p class="case__analysis-title">{{ icon("alert") }} Señales de alarma</p>
+                    <ul>
+                      {% for flag in case.flags %}
+                        <li>{{ flag }}</li>
+                      {% endfor %}
+                    </ul>
+                    <p class="case__safe"><strong>Acción segura:</strong> {{ case.safe }}</p>
+                  </div>
+                </div>
+              </details>
+            {% endfor %}
+          </div>
+        {% endif %}
+
+        {% if section.callout %}
+          {% set tone = section.callout.tone %}
+          <aside class="callout callout--{{ tone }}">
+            <span class="callout__icon">
+              {% if tone == "warning" %}{{ icon("alert") }}{% elif tone == "tip" %}{{ icon("spark") }}{% else %}{{ icon("info") }}{% endif %}
+            </span>
+            <div>
+              <strong>{{ section.callout.title }}</strong>
+              <p>{{ section.callout.text }}</p>
+            </div>
+          </aside>
+        {% endif %}
+
+        {% if section.links %}
+          <p class="link-list">
+            <strong>Enlaces útiles:</strong>
+            {% for link in section.links %}
+              <a href="{{ link.href }}" target="_blank" rel="noopener noreferrer">{{ link.label }}</a>{% if not loop.last %} · {% endif %}
+            {% endfor %}
+          </p>
+        {% endif %}
+      </section>
+    {% endfor %}
+
+    <section class="practice" data-practice="{{ module.slug }}/{{ lesson.slug }}">
+      <div class="practice__head">
+        <div>
+          <p class="eyebrow">Manos a la obra <span class="pill pill--optional">Opcional</span></p>
+          <h2>{{ lesson.checklist.title }}</h2>
+        </div>
+        <span class="practice__count" data-practice-status aria-live="polite">0 de {{ lesson.checklist["items"]|length }}</span>
+      </div>
+      <p class="practice__note">Marque lo que ya hizo o continúe después. Se guarda solo en este navegador; no se envía a ningún servidor.</p>
+      <ul class="practice__list">
+        {% for item in lesson.checklist["items"] %}
+          <li>
+            <label>
+              <input type="checkbox" data-practice-item="{{ loop.index0 }}">
+              <span>{{ item }}</span>
+            </label>
+          </li>
+        {% endfor %}
+      </ul>
+    </section>
+
+    <aside class="takeaway-box">
+      <h2>{{ icon("shield") }} Para recordar</h2>
+      <ul>
+        {% for takeaway in lesson.takeaways %}
+          <li>{{ takeaway }}</li>
+        {% endfor %}
+      </ul>
+    </aside>
+  </div>
+
+  <footer class="lesson-footer">
+    <div class="lesson-nav">
+      {% if previous_lesson %}
+        <a class="text-link" href="{{ url_for('intro.lesson', module_slug=module.slug, lesson_slug=previous_lesson.slug) }}">
+          {{ icon("chevron-left") }} Anterior: {{ previous_lesson.title }}
+        </a>
+      {% else %}
+        <a class="text-link" href="{{ url_for('intro.module_detail', module_slug=module.slug) }}">
+          {{ icon("chevron-left") }} Volver al módulo
+        </a>
+      {% endif %}
+      <a class="text-link" href="{{ url_for('intro.module_detail', module_slug=module.slug) }}">Todas las lecciones</a>
+    </div>
+
+    <div class="lesson-complete">
+      <div class="lesson-complete__copy">
+        <h2>{% if is_last %}Termine el módulo con la evaluación{% else %}¿Desea continuar?{% endif %}</h2>
+        <p>
+          {% if is_last %}
+            Marque esta lección como vista o salte directo a la evaluación de cinco preguntas.
+          {% else %}
+            Marque esta lección como vista o sáltela. Siempre puede volver después.
+          {% endif %}
+        </p>
+      </div>
+      <form method="post" action="{{ url_for('intro.complete_lesson', module_slug=module.slug, lesson_slug=lesson.slug) }}" class="lesson-form">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <button type="submit" name="action" value="done" class="btn btn--primary">
+          {% if is_last %}{{ icon("target") }} Completar e ir a la evaluación{% else %}{{ icon("check") }} Completar y continuar{% endif %}
+        </button>
+        <button type="submit" name="action" value="skipped" class="btn btn--quiet">
+          {% if is_last %}Saltar e ir a la evaluación{% else %}Saltar esta lección{% endif %}
+        </button>
+      </form>
+    </div>
+
+    <p class="lesson-skip-all">
+      ¿Ya domina todo el módulo?
+      <a href="{{ url_for('intro.quiz', module_slug=module.slug) }}">Vaya directo a la evaluación {{ icon("arrow-right") }}</a>
+    </p>
+  </footer>
+</article>
+{% endblock %}

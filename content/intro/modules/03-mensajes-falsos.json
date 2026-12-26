@@ -1,0 +1,403 @@
+{
+  "slug": "mensajes-falsos",
+  "number": 3,
+  "title": "Mensajes falsos",
+  "short_title": "Mensajes falsos",
+  "description": "Reconozca mensajes falsos, verifique antes de pagar y proteja a su negocio y a las personas que trabajan con usted.",
+  "icon": "message",
+  "accent": "coral",
+  "duration": 15,
+  "outcomes": [
+    "Detectar las señales de un mensaje falso en correo, SMS o WhatsApp.",
+    "Verificar enlaces, remitentes y pedidos de dinero por otro canal.",
+    "Aplicar un protocolo simple si su negocio sufre un incidente."
+  ],
+  "lessons": [
+    {
+      "slug": "reconocer-estafas",
+      "title": "Detecte la trampa antes de hacer clic",
+      "tab_title": "Reconocer estafas",
+      "duration": 5,
+      "objective": "Identificar las señales más comunes de un mensaje falso en correo, SMS, WhatsApp y redes sociales.",
+      "recap": "Los estafadores usan prisa, miedo y confianza para que actúe sin pensar. Si el mensaje le apura, deténgase.",
+      "sections": [
+        {
+          "heading": "Las cinco señales que se repiten",
+          "steps": [
+            "Prisa: “actúa en 24 horas”, “tu cuenta será bloqueada”.",
+            "Miedo o premio: una deuda, una multa, un premio, una devolución.",
+            "Autoridad: banco, SRI, municipio, policía, su jefe o un proveedor.",
+            "Una petición rara: un código, una contraseña, una transferencia, comprar tarjetas de regalo o instalar una app.",
+            "Un enlace, archivo o número nuevo que no coincide con el canal oficial."
+          ],
+          "callout": {
+            "tone": "tip",
+            "title": "La prisa es la herramienta favorita",
+            "text": "Si el mensaje le apura, le asusta o le ofrece algo demasiado bueno, deténgase. Verifique antes de actuar."
+          }
+        },
+        {
+          "heading": "Los disfraces más comunes en Ecuador",
+          "bullets": [
+            "Paquete retenido: “paga 2,50 dólares para liberar tu envío”.",
+            "Banco: “movimiento sospechoso, confirma tus datos”.",
+            "Entidad pública: “tienes una devolución o una multa pendiente”.",
+            "Trabajo: “gana 200 dólares diarios desde casa”.",
+            "Familiar o jefe: “cambié de número, necesito un favor urgente”.",
+            "Sorteo, premio o inversión: “multiplica tu dinero”.",
+            "Soporte técnico: “tu computadora está infectada, permite el acceso”."
+          ],
+          "callout": {
+            "tone": "info",
+            "title": "El nombre en pantalla se puede falsificar",
+            "text": "Un número puede parecer de su banco y no serlo. Un correo puede mostrar el logo correcto y venir de otra dirección. Verifique por un canal que ya conocía."
+          }
+        },
+        {
+          "heading": "Tres mensajes para practicar",
+          "paragraphs": [
+            "Estos ejemplos son ficticios: no son reales, son solo ejemplos para entrenar la mirada. Abra cada caso y compare las señales con la acción segura."
+          ],
+          "cases": [
+            {
+              "channel": "SMS",
+              "from": "Banco Durán (ficticio, no real)",
+              "message": "Banco Durán: detectamos un cargo de $480. Si no lo reconoces, confirma aquí: bit.ly/seguridad-cuenta. Responde en 10 minutos o bloquearemos tu cuenta.",
+              "flags": [
+                "Urgencia y amenaza de bloqueo.",
+                "Enlace acortado, no el dominio oficial.",
+                "Pide confirmar desde un enlace en vez de la app."
+              ],
+              "safe": "No abra el enlace. Entre a la app oficial o llame al número del reverso de su tarjeta."
+            },
+            {
+              "channel": "WhatsApp",
+              "from": "Número desconocido con foto de su gerente",
+              "message": "Hola, soy el gerente. Estoy en una reunión y necesito que compres 3 tarjetas de regalo de $100. Te reembolso mañana. No llames, no puedo hablar.",
+              "flags": [
+                "Se hace pasar por una autoridad.",
+                "Pide un favor urgente y secreto.",
+                "Pago difícil de rastrear: tarjetas de regalo.",
+                "Evita la verificación: “no llames”."
+              ],
+              "safe": "Llame al gerente por el número que ya tiene. Ningún jefe legítimo pide tarjetas de regalo por chat."
+            },
+            {
+              "channel": "Correo",
+              "from": "notificaciones@correo-seguro.example",
+              "message": "Estimado contribuyente: tiene una devolución de impuestos de $1.250. Para recibirla, descargue el archivo adjunto y complete sus datos bancarios.",
+              "flags": [
+                "El remitente no coincide con la institución.",
+                "Premio inesperado.",
+                "Pide datos bancarios por correo.",
+                "Adjunto para descargar."
+              ],
+              "safe": "No descargue el adjunto. Consulte directamente en el portal oficial de la institución."
+            }
+          ],
+          "callout": {
+            "tone": "warning",
+            "title": "Regla de oro",
+            "text": "Ningún banco ni entidad pública le pide contraseñas, códigos o datos completos de tarjeta por correo, WhatsApp o llamada."
+          }
+        },
+        {
+          "heading": "El clic no es el único riesgo",
+          "paragraphs": [
+            "También puede perder dinero sin hacer clic: por una llamada, una transferencia o un código QR falso. Un QR puede llevar a una página clonada o iniciar un pago. Verifique siempre el destino y el monto antes de confirmar."
+          ]
+        }
+      ],
+      "checklist": {
+        "title": "Pruébelo ahora (5 minutos)",
+        "items": [
+          "Revise sus últimos cinco mensajes con enlaces.",
+          "Identifique uno sospechoso sin abrirlo.",
+          "Anote el canal oficial de su banco.",
+          "Comparta esta regla con una persona de su negocio."
+        ]
+      },
+      "takeaways": [
+        "La urgencia, el miedo y las peticiones raras son señales de alarma.",
+        "El nombre o el logo del remitente no prueban que sea legítimo.",
+        "Ningún banco le pide contraseñas ni códigos por mensaje."
+      ]
+    },
+    {
+      "slug": "verificar-antes-de-actuar",
+      "title": "Verifique por otro canal",
+      "tab_title": "Verificar antes de actuar",
+      "duration": 6,
+      "objective": "Comprobar enlaces, remitentes y pedidos de dinero usando canales oficiales que ya conocía.",
+      "recap": "Si el mensaje pide dinero, datos o códigos, deténgase y verifique por un canal que ya conocía.",
+      "sections": [
+        {
+          "heading": "Revise el enlace sin abrirlo",
+          "paragraphs": [
+            "En una computadora, pase el mouse sobre el enlace sin hacer clic y mire la dirección real. En el celular, mantenga presionado y elija “ver enlace” o “copiar enlace” para leerlo."
+          ],
+          "bullets": [
+            "El dominio real está justo antes de la primera barra después de https://.",
+            "Cuidado con nombres parecidos: bancoduran.fin.ec no es lo mismo que bancoduran.fin.ec-seguro.xyz.",
+            "Desconfíe de acortadores (bit.ly, t.co) y de enlaces con muchos guiones o números.",
+            "El candado de https solo indica conexión cifrada, no que el sitio sea legítimo.",
+            "Nunca escriba datos en un enlace que llegó por mensaje: entre por la app o escriba la dirección oficial.",
+            "Banco Durán es un nombre ficticio: no es real, es solo un ejemplo. Su dominio se usa para practicar."
+          ],
+          "callout": {
+            "tone": "tip",
+            "title": "Ante la duda, no use el enlace",
+            "text": "Abra la app oficial o escriba usted mismo la dirección del sitio. Es más lento, pero es seguro."
+          }
+        },
+        {
+          "heading": "Verifique por otro canal",
+          "steps": [
+            "Deténgase: no responda, no pague y no comparta códigos.",
+            "Busque el número o el correo oficial en la tarjeta, la factura o el sitio que ya conoce, no en el mensaje.",
+            "Llame o entre a la app oficial y pregunte específicamente por el supuesto movimiento.",
+            "Si es un jefe o familiar, llame a su número de siempre. No use el número nuevo del mensaje."
+          ],
+          "callout": {
+            "tone": "warning",
+            "title": "Reenviar no es verificar",
+            "text": "Verificar es contactar a la fuente por un canal que ya conocías, no preguntar en el mismo chat."
+          }
+        },
+        {
+          "heading": "Códigos, contraseñas y datos que nunca se comparten",
+          "bullets": [
+            "Códigos de verificación de 6 dígitos o códigos 2FA.",
+            "Contraseñas y PIN de tarjetas.",
+            "Número completo de tarjeta y código de seguridad (CVV).",
+            "Códigos de recuperación de cuentas.",
+            "Acceso remoto a su computadora o celular.",
+            "Datos personales completos por un mensaje no solicitado."
+          ],
+          "callout": {
+            "tone": "warning",
+            "title": "No importa quién diga ser",
+            "text": "Si alguien le pide un código de seis dígitos, no lo comparta. Ningún banco lo necesita por chat o llamada."
+          }
+        },
+        {
+          "heading": "Pagos y facturas: regla de dos personas",
+          "paragraphs": [
+            "El fraude del cambio de cuenta bancaria es común: un proveedor falso o un correo hackeado avisa que cambiaron su cuenta y pide depositar allí. El dinero sale del negocio y es difícil de recuperar."
+          ],
+          "steps": [
+            "Confirme el cambio por teléfono con el proveedor usando un número que ya tenía.",
+            "Pida una factura nueva y verifique el nombre del titular de la cuenta.",
+            "Para montos altos, use doble aprobación: dos personas revisan antes de transferir.",
+            "No confíe en un correo con el mismo logo: revise la dirección real del remitente."
+          ],
+          "callout": {
+            "tone": "info",
+            "title": "Dos minutos bien invertidos",
+            "text": "Una llamada de verificación puede evitar una pérdida de cientos o miles de dólares."
+          }
+        },
+        {
+          "heading": "Si ya hizo clic o pagó",
+          "steps": [
+            "No siga escribiendo datos ni envíe más dinero.",
+            "Desconecte el equipo de internet si instaló algo.",
+            "Cambie contraseñas desde otro dispositivo y cierre las sesiones.",
+            "Active 2FA si no lo tenía.",
+            "Llame al banco de inmediato y pida bloquear la tarjeta o congelar la cuenta.",
+            "Guarde capturas, números y comprobantes; luego reporte."
+          ]
+        }
+      ],
+      "checklist": {
+        "title": "Pruébelo ahora (10 minutos)",
+        "items": [
+          "Elija un mensaje reciente y revise el enlace sin abrirlo.",
+          "Guarde el teléfono oficial de su banco.",
+          "Defina con su equipo quién aprueba los pagos.",
+          "Practique una llamada de verificación con un proveedor."
+        ]
+      },
+      "takeaways": [
+        "El dominio real y el canal oficial son su mejor prueba.",
+        "Nunca comparta códigos de verificación ni acceso remoto.",
+        "Los cambios de cuenta bancaria se confirman por teléfono y con doble aprobación."
+      ]
+    },
+    {
+      "slug": "protege-tu-negocio",
+      "title": "Proteja su negocio y ayude a otros",
+      "tab_title": "Proteger el negocio",
+      "duration": 6,
+      "objective": "Aplicar un protocolo de respuesta y convertir la seguridad en una rutina para su equipo.",
+      "recap": "La seguridad se sostiene con hábitos y con un protocolo simple para cuando algo sale mal.",
+      "sections": [
+        {
+          "heading": "Protocolo de cuatro pasos si le hackean",
+          "steps": [
+            "Aísle: desconecte el equipo de internet si sospecha malware. No lo apague si necesita conservar evidencia.",
+            "Asegure: cambie contraseñas desde un dispositivo limpio, cierre sesiones y active 2FA.",
+            "Avise: al banco, a sus clientes, a sus proveedores y a su equipo. Si hay datos personales afectados, evalúe sus obligaciones bajo la LOPDP.",
+            "Denuncie y guarde evidencia: capturas, correos, números y comprobantes. Reporte a EcuCERT y presente la denuncia en la Fiscalía."
+          ],
+          "callout": {
+            "tone": "warning",
+            "title": "No pague un rescate",
+            "text": "Tampoco acepte ayuda de “recuperadores” que le contactan por redes. No hay garantía y puede perder más dinero."
+          }
+        },
+        {
+          "heading": "Reglas simples para su equipo",
+          "bullets": [
+            "Nadie comparte contraseñas ni códigos: cada persona tiene su cuenta.",
+            "Todo cambio de cuenta bancaria de un proveedor se confirma por teléfono.",
+            "Nada de instalar programas desde enlaces o permitir acceso remoto a quien llama sin que usted lo haya contactado.",
+            "Si algo se ve raro, se reporta sin vergüenza. El error se corrige más rápido cuando se cuenta.",
+            "Las copias de seguridad se prueban, no solo se hacen.",
+            "El Wi-Fi de invitados va separado del de caja y facturación."
+          ],
+          "callout": {
+            "tone": "tip",
+            "title": "Enseñe una regla a la vez",
+            "text": "Una conversación corta cada semana funciona mejor que una charla larga una vez al año."
+          }
+        },
+        {
+          "heading": "Dónde reportar en Ecuador",
+          "paragraphs": [
+            "Actúe rápido y guarde evidencia. Los canales pueden cambiar; confirme siempre en los sitios oficiales."
+          ],
+          "bullets": [
+            "Banco: llame al número del reverso de su tarjeta de inmediato.",
+            "EcuCERT: reporte incidentes de ciberseguridad en ecucert.gob.ec.",
+            "Fiscalía General del Estado: presente la denuncia en fiscalia.gob.ec o en una oficina de atención.",
+            "Emergencia o delito en curso: llame al 911."
+          ],
+          "links": [
+            {
+              "label": "EcuCERT",
+              "href": "https://www.ecucert.gob.ec/"
+            },
+            {
+              "label": "Fiscalía General del Estado",
+              "href": "https://www.fiscalia.gob.ec/"
+            }
+          ],
+          "callout": {
+            "tone": "info",
+            "title": "La denuncia también protege a otros",
+            "text": "No siempre recupera el dinero, pero ayuda a investigar y a advertir a más personas."
+          }
+        },
+        {
+          "heading": "Su rutina de 10 minutos al mes",
+          "steps": [
+            "Revise actualizaciones pendientes en celulares y computadoras.",
+            "Confirme que 2FA sigue activo en correo y banca.",
+            "Revise accesos y personas que ya no trabajan con usted.",
+            "Pruebe una copia de seguridad.",
+            "Comparta un caso real con su equipo y pregunte: ¿qué señales vimos?"
+          ],
+          "callout": {
+            "tone": "tip",
+            "title": "La seguridad es una rutina",
+            "text": "No es un producto que se instala una vez. Es una práctica corta que se repite."
+          }
+        },
+        {
+          "heading": "Siga a Silensial",
+          "paragraphs": [
+            "Compartimos recordatorios, casos y consejos en nuestras redes. Busque Silensial en Instagram, Telegram, TikTok y Mastodon."
+          ],
+          "links": "@social"
+        }
+      ],
+      "checklist": {
+        "title": "Pruébelo ahora (10 minutos)",
+        "items": [
+          "Anote los teléfonos oficiales de su banco y proveedores.",
+          "Escriba un protocolo de cuatro pasos en una hoja.",
+          "Haga una copia de seguridad.",
+          "Elija una regla para enseñar a su equipo esta semana.",
+          "Agende una revisión mensual."
+        ]
+      },
+      "takeaways": [
+        "Aislar, asegurar, avisar y denunciar: un protocolo que puede recordar.",
+        "La seguridad del negocio se construye con reglas simples y repetidas.",
+        "Guardar evidencia y reportar ayuda a usted y a los demás."
+      ]
+    }
+  ],
+  "quiz": {
+    "title": "Evaluación de mensajes falsos",
+    "pass_score": 80,
+    "questions": [
+      {
+        "id": "m1",
+        "lesson": "reconocer-estafas",
+        "prompt": "Recibe un mensaje del “banco” que le pide un código de seis dígitos para “confirmar tu identidad”. ¿Qué hace?",
+        "options": [
+          "Enviarlo: parece oficial.",
+          "Compartirlo solo si el mensaje tiene el logo del banco.",
+          "Publicarlo en redes para preguntar si es real.",
+          "No compartirlo y verificar llamando al número oficial del banco."
+        ],
+        "correct": 3,
+        "explanation": "Ningún banco le pide códigos por mensaje o llamada. Verifique por el número oficial o la app, nunca por el mismo mensaje."
+      },
+      {
+        "id": "m2",
+        "lesson": "verificar-antes-de-actuar",
+        "prompt": "Su proveedor envía un correo diciendo que cambió su cuenta bancaria y que deposite allí la próxima factura. ¿Qué hace?",
+        "options": [
+          "Pagar rápido para no atrasarse.",
+          "Llamar al proveedor por el número que ya tenía y verificar el cambio.",
+          "Responder al correo para confirmar.",
+          "Reenviar el correo al contador y pagar."
+        ],
+        "correct": 1,
+        "explanation": "El cambio de cuenta bancaria se confirma por teléfono, con un número que ya conocía, y con doble aprobación para montos altos."
+      },
+      {
+        "id": "m3",
+        "lesson": "verificar-antes-de-actuar",
+        "prompt": "¿Cuál de estos enlaces es más sospechoso?",
+        "options": [
+          "https://bancoduran.fin.ec-seguro.xyz",
+          "https://www.bancoduran.fin.ec",
+          "https://www.sri.gob.ec",
+          "https://www.fiscalia.gob.ec"
+        ],
+        "correct": 0,
+        "explanation": "El dominio real es lo que está justo antes de la primera barra después de https://. “bancoduran.fin.ec-seguro.xyz” no es el dominio del banco. Banco Durán es un ejemplo ficticio: no es real."
+      },
+      {
+        "id": "m4",
+        "lesson": "verificar-antes-de-actuar",
+        "prompt": "Ya hizo clic en un enlace falso y escribió su contraseña. ¿Qué hace primero?",
+        "options": [
+          "Esperar a ver si pasa algo.",
+          "Enviar la contraseña a soporte para que la revise.",
+          "Cambiar la contraseña desde otro dispositivo, cerrar sesiones y activar 2FA.",
+          "Borrar el mensaje y seguir con el día."
+        ],
+        "correct": 2,
+        "explanation": "Hay que cortar el acceso: cambie la contraseña desde un dispositivo limpio, cierre las sesiones, active 2FA y avise al banco si compartió datos financieros."
+      },
+      {
+        "id": "m5",
+        "lesson": "protege-tu-negocio",
+        "prompt": "Un compañero le escribe por WhatsApp pidiendo comprar tarjetas de regalo con urgencia y dice que no puede hablar. ¿Qué hace?",
+        "options": [
+          "Comprar las tarjetas y enviarle los códigos.",
+          "Contestarle por el mismo chat para confirmar.",
+          "Enviarle solo una tarjeta para probar.",
+          "Llamarlo a su número de siempre; probablemente es una estafa."
+        ],
+        "correct": 3,
+        "explanation": "Las tarjetas de regalo son un favor clásico de estafa. Verifique por un canal que ya conocía, como una llamada a su número de siempre."
+      }
+    ]
+  }
+}

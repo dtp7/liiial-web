@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+
+{% block title %}Privacidad y uso responsable · LIIIAL{% endblock %}
+{% block description %}Cómo cuidamos sus datos en LIIIAL: sin cuentas, sin rastreadores y con almacenamiento privado de imágenes.{% endblock %}
+{% block body_class %}page-privacy{% endblock %}
+
+{% block content %}
+<section class="page-head">
+  <div class="container">
+    <p class="eyebrow">Transparencia</p>
+    <h1>Privacidad y uso responsable</h1>
+    <p class="page-head__lead">
+      Esta página explica qué datos usa el sitio y qué límites tienen nuestras
+      demostraciones. La escribimos en lenguaje claro y en español formal.
+    </p>
+  </div>
+</section>
+
+<section class="section section--tight">
+  <div class="container prose">
+    <h2>Qué información manejamos</h2>
+    <p>
+      El sitio se puede visitar sin crear cuentas ni entregar nombres, correos o
+      teléfonos. No usamos rastreadores, publicidad ni recursos de terceros:
+      las fuentes y los estilos se sirven desde este mismo servidor.
+    </p>
+    <p>
+      Como cualquier sitio web, el servidor recibe datos técnicos de la conexión
+      (por ejemplo, la dirección IP y el navegador) para entregar las páginas y
+      proteger el servicio. No los usamos para perfilarle.
+    </p>
+
+    <h2>Cookies</h2>
+    <p>
+      Usamos una cookie de sesión firmada, no cifrada, con dos fines: recordar su
+      avance en la ruta Intro durante 30 días y guardar el token que protege los
+      formularios. No incluya datos sensibles en los formularios. Puede borrar su
+      avance desde la ruta Intro o eliminar las cookies de su navegador.
+    </p>
+
+    <h2>Imágenes enviadas a PielSegura y Dra</h2>
+    <p>
+      Las fotos que sube a las demostraciones se validan en el servidor (tipo y
+      tamaño), se les quitan los metadatos EXIF y se guarda una copia saneada
+      con un nombre aleatorio en almacenamiento privado, fuera de las carpetas
+      públicas del sitio. No hay listados ni enlaces públicos de descarga, y las
+      imágenes no se comparten con terceros. La vista previa que ve en pantalla
+      se genera en memoria.
+    </p>
+    <p>
+      Evite subir imágenes que permitan identificar a otras personas sin su
+      permiso. Si desea solicitar la eliminación de una imagen, escríbanos
+      indicando la fecha y hora aproximada del envío.
+    </p>
+
+    <h2>Uso educativo, no diagnóstico médico</h2>
+    <p>
+      PielSegura y Dra son demostraciones de Inteligencia Artificial. Sus
+      resultados son orientativos y <strong>no sustituyen</strong> la valoración
+      de un profesional de la salud. Si un lunar cambia de tamaño, forma o color,
+      o si tiene dudas, consulte a una dermatóloga o a su médico.
+    </p>
+    <p>
+      La ruta Intro ofrece hábitos de ciberseguridad para personas y
+      micro-negocios. No es asesoría legal ni un servicio de respuesta ante
+      incidentes. Ante un incidente real, use los canales oficiales de su banco y
+      de las autoridades del Ecuador.
+    </p>
+
+    <h2>Sus derechos y contacto</h2>
+    <p>
+      Si desea consultar, corregir o eliminar información, o si detecta un
+      problema de seguridad, escríbanos a
+      <a href="mailto:{{ contact_email }}">{{ contact_email }}</a>.
+      Revisaremos su solicitud con cuidado y en el menor tiempo posible.
+    </p>
+    <p class="prose__back"><a href="{{ url_for('web.home') }}">Volver al inicio</a></p>
+  </div>
+</section>
+{% endblock %}

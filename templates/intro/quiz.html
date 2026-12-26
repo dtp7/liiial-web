@@ -1,0 +1,99 @@
+{% extends "intro/base.html" %}
+{% from "intro/_macros.html" import icon %}
+
+{% block title %}Intro {{ module.number }}: Evaluación · Silensial{% endblock %}
+{% block body_class %}page-quiz page-module--{{ module.accent }}{% endblock %}
+
+{% block content %}
+<nav class="breadcrumbs" aria-label="Ruta de navegación">
+  <a href="{{ url_for('intro.home') }}">Intro</a>
+  <span aria-hidden="true">/</span>
+  <a href="{{ url_for('intro.module_detail', module_slug=module.slug) }}">Módulo {{ module.number }}</a>
+  <span aria-hidden="true">/</span>
+  <span>Evaluación</span>
+</nav>
+
+<header class="quiz-header">
+  <div>
+    <p class="eyebrow">Módulo {{ module.number }} · {{ module.short_title }}</p>
+    <h1>{{ quiz.title }}</h1>
+    <p class="quiz-header__lead">
+      Cinco situaciones, una sola respuesta correcta por pregunta. No hay
+      límite de tiempo y puede repetir la evaluación.
+    </p>
+  </div>
+  <div class="quiz-rules">
+    <div><strong>{{ quiz.questions|length }}</strong><span>preguntas</span></div>
+    <div><strong>{{ quiz.pass_score }}%</strong><span>para aprobar</span></div>
+    <div><strong>∞</strong><span>intentos</span></div>
+  </div>
+</header>
+
+{% if mp.passed %}
+  <div class="notice notice--success">
+    {{ icon("check") }}
+    <p>
+      <strong>Ya aprobó este módulo.</strong>
+      Su mejor resultado es {{ mp.quiz.best_percent }}%. Puede repetir la
+      evaluación para practicar sin perder el módulo aprobado.
+      <a href="{{ url_for('intro.result', module_slug=module.slug) }}">Ver el último resultado</a>.
+    </p>
+  </div>
+{% elif mp.quiz.attempts %}
+  <div class="notice notice--info">
+    {{ icon("info") }}
+    <p>
+      <strong>Último intento: {{ mp.quiz.last_percent }}%.</strong>
+      Necesita {{ quiz.pass_score }}% para aprobar. Repase las lecciones o
+      vuelva a intentarlo; las preguntas le muestran dónde falló.
+      <a href="{{ url_for('intro.result', module_slug=module.slug) }}">Ver retroalimentación</a>.
+    </p>
+  </div>
+{% endif %}
+
+<form method="post" action="{{ url_for('intro.submit_quiz', module_slug=module.slug) }}" class="quiz-form" data-quiz-form>
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+  <div class="quiz-counter">
+    <p class="eyebrow">Su avance en la evaluación</p>
+    <p><span data-quiz-progress>0</span> de {{ quiz.questions|length }} respondidas</p>
+  </div>
+
+  <div class="quiz-questions">
+    {% for question in quiz.questions %}
+      <fieldset class="quiz-question">
+        <legend>
+          <span class="quiz-question__num">{{ "%02d"|format(loop.index) }}</span>
+          <span>{{ question.prompt }}</span>
+        </legend>
+        <div class="quiz-options">
+          {% for option in question.options %}
+            <label class="quiz-option">
+              <input type="radio" name="q_{{ question.id }}" value="{{ loop.index0 }}" required>
+              <span>{{ option }}</span>
+            </label>
+          {% endfor %}
+        </div>
+      </fieldset>
+    {% endfor %}
+  </div>
+
+  <div class="quiz-submit">
+    <div>
+      <p class="quiz-submit__title">Revise antes de enviar</p>
+      <p class="quiz-submit__note">
+        Necesita al menos {{ quiz.pass_score }}% para aprobar. Si no lo logra,
+        le mostraremos qué lecciones repasar.
+      </p>
+    </div>
+    <button type="submit" class="btn btn--primary btn--large">
+      {{ icon("target") }} Enviar respuestas
+    </button>
+  </div>
+</form>
+
+<div class="quiz-footer-links">
+  <a class="text-link" href="{{ url_for('intro.module_detail', module_slug=module.slug) }}">{{ icon("chevron-left") }} Volver al módulo</a>
+  <a class="text-link" href="{{ url_for('intro.guide') }}">Abrir la guía rápida {{ icon("arrow-right") }}</a>
+</div>
+{% endblock %}

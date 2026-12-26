@@ -1,0 +1,93 @@
+{% extends "intro/base.html" %}
+{% from "intro/_macros.html" import icon %}
+
+{% block title %}Guía: {{ part.tab_title }} · Silensial{% endblock %}
+{% block body_class %}page-guide{% endblock %}
+
+{% block content %}
+<div class="guide-toolbar">
+  <a class="text-link" href="{{ url_for('intro.guide') }}">{{ icon("chevron-left") }} Volver a la guía completa</a>
+  <div class="guide-toolbar__actions">
+    <span class="guide-toolbar__progress">Hoja {{ part.number }} de {{ parts|length }}</span>
+    <button type="button" class="btn btn--secondary" data-print>{{ icon("print") }} Imprimir o guardar PDF</button>
+  </div>
+</div>
+
+<article class="guide guide--part">
+  {% with eyebrow="Guía rápida · Hoja " ~ part.number ~ " de " ~ parts|length, heading=part.title, intro=part.intro %}
+    {% include "intro/_guide_header.html" %}
+  {% endwith %}
+
+  {% if part.blocks %}
+    <div class="guide-grid">
+      {% for block in part.blocks %}
+        <section class="guide-block">
+          <div class="guide-block__head">
+            <span class="guide-block__icon">{{ icon(block.icon) }}</span>
+            <h2>{{ block.title }}</h2>
+          </div>
+          <ul class="bullet-list bullet-list--compact">
+            {% for action in block.actions %}
+              <li>{{ icon("check") }} <span>{{ action }}</span></li>
+            {% endfor %}
+          </ul>
+          <p class="guide-block__rule">{{ icon("alert") }} {{ block.rule }}</p>
+        </section>
+      {% endfor %}
+    </div>
+  {% endif %}
+
+  {% if part.incident %}
+    <div class="guide-columns">
+      <section class="guide-panel">
+        <h2>{{ icon("shield") }} {{ part.incident.title }}</h2>
+        <ol class="steps steps--compact">
+          {% for step in part.incident.steps %}
+            <li><span class="steps__num">{{ loop.index }}</span><span>{{ step }}</span></li>
+          {% endfor %}
+        </ol>
+        <p class="guide-panel__note">
+          Reporte incidentes en <strong>ecucert.gob.ec</strong>, presente la denuncia
+          en <strong>fiscalia.gob.ec</strong> y llame al <strong>911</strong> si hay
+          un delito en curso. Si hubo dinero involucrado, llame primero a su banco.
+        </p>
+      </section>
+
+      <section class="guide-panel">
+        <h2>{{ icon("refresh") }} {{ part.monthly.title }}</h2>
+        <ul class="checkline-list">
+          {% for item in part.monthly["items"] %}
+            <li><span class="checkline-list__box" aria-hidden="true"></span><span>{{ item }}</span></li>
+          {% endfor %}
+        </ul>
+      </section>
+    </div>
+
+    <section class="guide-phones">
+      <h2>{{ icon("phone") }} {{ part.phones.title }}</h2>
+      <p>Escríbalos aquí y manténgalos a la vista. No use los números que aparecen en un mensaje sospechoso.</p>
+      <ul class="fill-lines">
+        {% for item in part.phones["items"] %}
+          <li><span>{{ item }}</span><span class="fill-line" aria-hidden="true"></span></li>
+        {% endfor %}
+      </ul>
+    </section>
+  {% endif %}
+
+  <nav class="guide-part-nav" aria-label="Otras hojas de la guía">
+    {% for other in parts if other.slug != part.slug %}
+      <a class="guide-part-nav__link" href="{{ url_for('intro.guide_part', part_slug=other.slug) }}">
+        {{ icon("arrow-right") }} Hoja {{ other.number }}: {{ other.title }}
+      </a>
+    {% endfor %}
+    <a class="text-link" href="{{ url_for('intro.guide') }}">Ver la guía completa</a>
+  </nav>
+
+  {% include "intro/_guide_footer.html" %}
+</article>
+
+<p class="guide-print-hint">
+  {{ icon("info") }} Si el botón no funciona en su navegador, use Ctrl + P
+  (GNU/Linux, Windows) o Cmd + P (Mac) y elija “Guardar como PDF”.
+</p>
+{% endblock %}

@@ -1,0 +1,14 @@
+<footer class="guide-footer">
+  <div>
+    <strong>Silensial · Intro</strong>
+    <p>Ciberseguridad fácil para personas y negocios · Ecuador</p>
+    <p class="guide-footer__social">
+      Siga a Silensial:
+      {% for link in social_links %}{{ link.name }} {{ link.handle }}{% if not loop.last %} · {% endif %}{% endfor %}
+    </p>
+  </div>
+  <p class="guide-footer__note">
+    Material educativo. No sustituye asesoría legal ni la evaluación de un
+    especialista para un incidente en curso.
+  </p>
+</footer>

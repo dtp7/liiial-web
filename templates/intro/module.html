@@ -1,0 +1,167 @@
+{% extends "intro/base.html" %}
+{% from "intro/_macros.html" import icon, status_badge %}
+
+{% block title %}Intro {{ module.number }}: {{ module.short_title }} · Silensial{% endblock %}
+{% block body_class %}page-module page-module--{{ module.accent }}{% endblock %}
+
+{% block content %}
+<nav class="breadcrumbs" aria-label="Ruta de navegación">
+  <a href="{{ url_for('intro.home') }}">Intro</a>
+  <span aria-hidden="true">/</span>
+  <span>Módulo {{ module.number }}</span>
+</nav>
+
+<section class="module-hero module-hero--{{ module.accent }}">
+  <div class="module-hero__shapes" aria-hidden="true">
+    <span class="module-hero__shape module-hero__shape--yellow"></span>
+    <span class="module-hero__shape module-hero__shape--blue"></span>
+    <span class="module-hero__shape module-hero__shape--red"></span>
+  </div>
+  <div class="module-hero__copy">
+    <p class="eyebrow eyebrow--light">Módulo {{ module.number }} de 3</p>
+    <div class="module-hero__title">
+      <span class="module-hero__icon">{{ icon(module.icon, "icon--xl") }}</span>
+      <h1>{{ module.title }}</h1>
+    </div>
+    <p class="module-hero__lead">{{ module.description }}</p>
+    <ul class="module-hero__meta">
+      <li>{{ icon("clock") }} {{ module.duration }} minutos</li>
+      <li>{{ icon("book") }} {{ mp.lessons_total }} lecciones</li>
+      <li>{{ icon("target") }} 1 evaluación</li>
+    </ul>
+  </div>
+  <aside class="module-progress" aria-label="Avance del módulo">
+    <p class="eyebrow">Su avance</p>
+    <p class="module-progress__percent">{{ mp.percent }}%</p>
+    <progress class="progress-bar progress-bar--light" value="{{ mp.percent }}" max="100">{{ mp.percent }}%</progress>
+    <div class="module-progress__status">
+      {{ status_badge(mp.status_key, mp.status_label) }}
+      {% if mp.quiz.attempts %}
+        <span class="module-progress__attempts">
+          Mejor resultado: {{ mp.quiz.best_percent }}%
+        </span>
+      {% endif %}
+    </div>
+    <a class="btn btn--paper btn--block" href="{{ cta_url }}">{{ cta_label }}<span class="sr-only">: {{ module.title }}</span> {{ icon("arrow-right") }}</a>
+    {% if mp.passed %}
+      <p class="module-progress__note">{{ icon("check") }} Módulo aprobado. Puede repasar cuando quiera.</p>
+    {% else %}
+      <p class="module-progress__note">Puede saltar lecciones o ir directo a la evaluación.</p>
+    {% endif %}
+  </aside>
+</section>
+
+<div class="module-layout">
+  <div class="module-main">
+    <section class="content-block" aria-labelledby="objetivos-title">
+      <p class="eyebrow">Al terminar podrá</p>
+      <h2 id="objetivos-title" class="content-block__title">Lo que se lleva de este módulo</h2>
+      <ul class="outcome-list">
+        {% for outcome in module.outcomes %}
+          <li>{{ icon("check") }} <span>{{ outcome }}</span></li>
+        {% endfor %}
+      </ul>
+    </section>
+
+    <section class="content-block" aria-labelledby="lecciones-title">
+      <div class="content-block__head">
+        <div>
+          <p class="eyebrow">Contenido</p>
+          <h2 id="lecciones-title" class="content-block__title">Lecciones</h2>
+        </div>
+        <span class="content-block__hint">{{ mp.lessons_done }} vistas · {{ mp.lessons_skipped }} omitidas</span>
+      </div>
+
+      <ol class="lesson-list">
+        {% for row in mp.lessons %}
+          <li class="lesson-row{% if row.status %} lesson-row--{{ row.status }}{% endif %}">
+            <span class="lesson-row__number">{{ loop.index }}</span>
+            <div class="lesson-row__body">
+              <h3>
+                <a href="{{ url_for('intro.lesson', module_slug=module.slug, lesson_slug=row.lesson.slug) }}">{{ row.lesson.title }}</a>
+              </h3>
+              <p>{{ row.lesson.objective }}</p>
+              <div class="lesson-row__meta">
+                <span>{{ icon("clock") }} {{ row.lesson.duration }} min</span>
+                {% if row.status == "done" %}
+                  <span class="mini-status mini-status--done">{{ icon("check") }} Vista</span>
+                {% elif row.status == "skipped" %}
+                  <span class="mini-status mini-status--skipped">{% if mp.passed %}Validada por evaluación{% else %}Omitida{% endif %}</span>
+                {% else %}
+                  <span class="mini-status">Pendiente</span>
+                {% endif %}
+              </div>
+            </div>
+            <a class="lesson-row__arrow" href="{{ url_for('intro.lesson', module_slug=module.slug, lesson_slug=row.lesson.slug) }}" aria-label="Abrir la lección: {{ row.lesson.title }}">{{ icon("arrow-right") }}</a>
+          </li>
+        {% endfor %}
+
+        <li class="lesson-row lesson-row--quiz{% if mp.passed %} lesson-row--done{% endif %}">
+          <span class="lesson-row__number">{{ icon("target") }}</span>
+          <div class="lesson-row__body">
+            <h3>
+              <a href="{{ url_for('intro.quiz', module_slug=module.slug) }}">{{ module.quiz.title }}</a>
+            </h3>
+            <p>Cinco preguntas de casos reales. Necesita {{ module.quiz.pass_score }}% para aprobar. Puede repetirla.</p>
+            <div class="lesson-row__meta">
+              <span>{{ icon("clock") }} 5 min</span>
+              {% if mp.passed %}
+                <span class="mini-status mini-status--done">{{ icon("check") }} Aprobada con {{ mp.quiz.best_percent }}%</span>
+              {% elif mp.quiz.attempts %}
+                <span class="mini-status mini-status--skipped">Último intento: {{ mp.quiz.last_percent }}%</span>
+              {% else %}
+                <span class="mini-status">Pendiente</span>
+              {% endif %}
+            </div>
+          </div>
+          <a class="lesson-row__arrow" href="{{ url_for('intro.quiz', module_slug=module.slug) }}" aria-label="Abrir la evaluación: {{ module.quiz.title }}">{{ icon("arrow-right") }}</a>
+        </li>
+      </ol>
+    </section>
+
+    <aside class="skip-box">
+      <div>
+        <p class="eyebrow">¿Ya sabe esto?</p>
+        <h2>Salte directo a la evaluación.</h2>
+        <p>
+          Si la aprueba, las lecciones que no abrió quedan marcadas como
+          dominadas. Si no aprueba, le enlazamos a las lecciones exactas que
+          conviene repasar.
+        </p>
+      </div>
+      <a class="btn btn--secondary" href="{{ url_for('intro.quiz', module_slug=module.slug) }}">
+        {{ icon("target") }} {% if mp.passed %}Repetir evaluación{% else %}Hacer la evaluación{% endif %}
+      </a>
+    </aside>
+  </div>
+
+  <aside class="module-side">
+    <div class="side-card">
+      <p class="eyebrow">Recomendado</p>
+      <h2>Una hora en total</h2>
+      <p>
+        Dedique 15 minutos a este módulo. Si tiene menos tiempo, haga una
+        lección ahora y vuelva después: su avance se conserva en este
+        dispositivo.
+      </p>
+      <a class="text-link" href="{{ url_for('intro.guide') }}">Ver la guía rápida {{ icon("arrow-right") }}</a>
+    </div>
+
+    {% if next_module %}
+      <div class="side-card side-card--next">
+        <p class="eyebrow">Siguiente en la ruta</p>
+        <h2>{{ next_module.short_title }}</h2>
+        <p>{{ next_module.description }}</p>
+        <a class="text-link" href="{{ url_for('intro.module_detail', module_slug=next_module.slug) }}">Ver el módulo {{ icon("arrow-right") }}</a>
+      </div>
+    {% else %}
+      <div class="side-card side-card--next">
+        <p class="eyebrow">Último módulo</p>
+        <h2>Completa la ruta</h2>
+        <p>Al terminar, descargue la guía y compártala con su equipo.</p>
+        <a class="text-link" href="{{ url_for('intro.guide') }}">Abrir la guía {{ icon("arrow-right") }}</a>
+      </div>
+    {% endif %}
+  </aside>
+</div>
+{% endblock %}

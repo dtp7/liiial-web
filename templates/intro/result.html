@@ -1,0 +1,151 @@
+{% extends "intro/base.html" %}
+{% from "intro/_macros.html" import icon %}
+
+{% block title %}Intro {{ module.number }}: Resultado · Silensial{% endblock %}
+{% block body_class %}page-result page-module--{{ module.accent }}{% endblock %}
+
+{% block content %}
+<nav class="breadcrumbs" aria-label="Ruta de navegación">
+  <a href="{{ url_for('intro.home') }}">Intro</a>
+  <span aria-hidden="true">/</span>
+  <a href="{{ url_for('intro.module_detail', module_slug=module.slug) }}">Módulo {{ module.number }}</a>
+  <span aria-hidden="true">/</span>
+  <span>Resultado</span>
+</nav>
+
+{% if state.last_passed %}
+  <section class="result-hero result-hero--success">
+    <div class="result-hero__icon">{{ icon("check", "icon--xl") }}</div>
+    <div>
+      <p class="eyebrow eyebrow--light">Evaluación completada</p>
+      <h1>¡Módulo aprobado!</h1>
+      <p class="result-hero__lead">
+        Acertó {{ state.last_correct }} de {{ state.last_total }} preguntas.
+        Su módulo quedó marcado como aprobado.
+      </p>
+    </div>
+  </section>
+{% elif state.passed %}
+  <section class="result-hero result-hero--practice">
+    <div class="result-hero__icon">{{ icon("book", "icon--xl") }}</div>
+    <div>
+      <p class="eyebrow eyebrow--light">Intento de repaso</p>
+      <h1>Este intento quedó en {{ state.last_percent }}%</h1>
+      <p class="result-hero__lead">
+        Ya tenía este módulo aprobado con {{ state.best_percent }}%, así que no
+        pierde el avance. Use la retroalimentación para reforzar lo que falló.
+      </p>
+    </div>
+  </section>
+{% else %}
+  <section class="result-hero result-hero--retry">
+    <div class="result-hero__icon">{{ icon("target", "icon--xl") }}</div>
+    <div>
+      <p class="eyebrow eyebrow--light">Todavía no aprueba</p>
+      <h1>Acertó {{ state.last_correct }} de {{ total }}</h1>
+      <p class="result-hero__lead">
+        Necesitaba {{ required_correct }} respuestas correctas ({{ pass_score }}%).
+        No es un problema: revise las lecciones señaladas y vuelva a intentarlo.
+      </p>
+    </div>
+  </section>
+{% endif %}
+
+<section class="score-panel" aria-label="Puntaje de la evaluación">
+  <div class="score-panel__number">
+    <span>{{ state.last_percent }}%</span>
+    <small>este intento</small>
+  </div>
+  <div class="score-panel__details">
+    <div class="score-panel__row">
+      <span>Respuestas correctas</span>
+      <strong>{{ state.last_correct }} / {{ state.last_total }}</strong>
+    </div>
+    <div class="score-panel__row">
+      <span>Mejor resultado</span>
+      <strong>{{ state.best_percent }}%</strong>
+    </div>
+    <div class="score-panel__row">
+      <span>Intentos</span>
+      <strong>{{ state.attempts }}</strong>
+    </div>
+    <progress class="progress-bar" value="{{ state.last_percent }}" max="100">{{ state.last_percent }}%</progress>
+    <p class="score-panel__note">La evaluación no guarda su nombre: el resultado vive en este dispositivo.</p>
+  </div>
+</section>
+
+{% if review_lessons %}
+  <section class="review-cta" aria-labelledby="repasar-title">
+    <div>
+      <p class="eyebrow">Antes de reintentar</p>
+      <h2 id="repasar-title">Repasa estos temas</h2>
+      <p>Son las lecciones relacionadas con las preguntas que falló. Puede leer solo lo que necesita.</p>
+    </div>
+    <ul class="review-list">
+      {% for review in review_lessons %}
+        <li>
+          <a href="{{ url_for('intro.lesson', module_slug=module.slug, lesson_slug=review.slug) }}">
+            <span>{{ icon("book") }} {{ review.title }}</span>
+            <span>{{ icon("arrow-right") }}</span>
+          </a>
+        </li>
+      {% endfor %}
+    </ul>
+  </section>
+{% endif %}
+
+<section class="feedback-section" aria-labelledby="feedback-title">
+  <div class="section-heading section-heading--compact">
+    <div>
+      <p class="eyebrow">Respuesta por respuesta</p>
+      <h2 id="feedback-title">Qué pasó y por qué</h2>
+    </div>
+    <p>Abra cada pregunta para ver la explicación. Las que falló están abiertas.</p>
+  </div>
+
+  <div class="feedback-list">
+    {% for item in feedback %}
+      <details class="feedback-item{% if not item.is_correct %} is-wrong{% endif %}" {% if not item.is_correct %}open{% endif %}>
+        <summary>
+          <span class="feedback-item__num">{{ "%02d"|format(item.number) }}</span>
+          <span class="feedback-item__prompt">{{ item.prompt }}</span>
+          <span class="feedback-item__badge">{% if item.is_correct %}Correcta{% else %}Para repasar{% endif %}</span>
+        </summary>
+        <div class="feedback-item__body">
+          <p class="feedback-item__answer">
+            <span>Su respuesta</span>
+            <strong>{{ item.selected_text }}</strong>
+          </p>
+          {% if not item.is_correct %}
+            <p class="feedback-item__answer feedback-item__answer--correct">
+              <span>Respuesta correcta</span>
+              <strong>{{ item.correct_text }}</strong>
+            </p>
+          {% endif %}
+          <p class="feedback-item__explanation">{{ item.explanation }}</p>
+        </div>
+      </details>
+    {% endfor %}
+  </div>
+</section>
+
+<div class="result-actions">
+  <a class="btn btn--primary" href="{{ url_for('intro.quiz', module_slug=module.slug) }}">
+    {{ icon("reset") }} {% if state.passed %}Practicar de nuevo{% else %}Volver a intentarlo{% endif %}
+  </a>
+  {% if state.passed and next_module %}
+    <a class="btn btn--secondary" href="{{ url_for('intro.module_detail', module_slug=next_module.slug) }}">
+      Siguiente módulo: {{ next_module.short_title }} {{ icon("arrow-right") }}
+    </a>
+  {% elif state.passed %}
+    <a class="btn btn--secondary" href="{{ url_for('intro.guide') }}">
+      Abrir la guía rápida {{ icon("arrow-right") }}
+    </a>
+  {% else %}
+    <a class="btn btn--quiet" href="{{ url_for('intro.module_detail', module_slug=module.slug) }}">
+      Ver las lecciones
+    </a>
+  {% endif %}
+  <a class="text-link" href="{{ url_for('intro.home') }}">Volver a la ruta</a>
+</div>
+{% endblock %}

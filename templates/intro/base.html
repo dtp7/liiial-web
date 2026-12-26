@@ -1,0 +1,76 @@
+{% from "intro/_macros.html" import logo %}
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Silensial Intro: ciberseguridad fácil para personas y negocios. Aprenda contraseñas seguras, actualizaciones y cómo detectar mensajes falsos. Sin registro y a su ritmo.">
+  <meta name="theme-color" content="#0000a3">
+  <title>{% block title %}Intro: ciberseguridad · Silensial{% endblock %}</title>
+  <link rel="icon" type="image/png" href="{{ url_for('static', filename='brand/favicon-96.png') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/intro.css', v='11') }}">
+  <script src="{{ url_for('static', filename='js/intro.js', v='2') }}" defer></script>
+</head>
+<body class="{% block body_class %}{% endblock %}">
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="brand" href="{{ url_for('intro.home') }}" aria-label="Silensial Intro, ir al inicio">
+        {{ logo() }}
+        <span class="brand__text">
+          <small>Intro</small>
+        </span>
+      </a>
+      <nav class="site-nav" aria-label="Navegación principal">
+        <a href="{{ url_for('intro.home') }}" {% if request.endpoint == 'intro.home' %}aria-current="page"{% endif %}>La ruta</a>
+        <a href="{{ url_for('intro.guide') }}" {% if request.endpoint == 'intro.guide' %}aria-current="page"{% endif %}>Guía rápida</a>
+        <a href="{{ url_for('web.home') }}">Inicio</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido" class="site-main">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <div class="flash-stack" role="status">
+          {% for category, message in messages %}
+            <div class="flash flash--{{ category }}">{{ message }}</div>
+          {% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <div class="site-footer__brand">
+        <span class="brand brand--footer">
+          {{ logo() }}
+          <span class="brand__text"><small>Intro</small></span>
+        </span>
+        <p>Ciberseguridad fácil para personas y negocios.</p>
+      </div>
+      <div class="site-footer__social">
+        <p class="site-footer__social-title">Siga a Silensial</p>
+        <ul class="social-links" aria-label="Redes sociales de Silensial">
+          {% for link in social_links %}
+            <li>
+              <a href="{{ link.href }}" target="_blank" rel="noopener noreferrer">{{ link.name }}<span class="sr-only">: {{ link.label }}</span></a>
+            </li>
+          {% endfor %}
+        </ul>
+      </div>
+      <div class="site-footer__meta">
+        <p>Hecho en Ecuador · Prototipo educativo · Versión 1</p>
+        <nav aria-label="Enlaces del pie de página">
+          <a href="{{ url_for('intro.home') }}">La ruta</a>
+          <a href="{{ url_for('intro.guide') }}">Guía rápida</a>
+          <a href="{{ url_for('web.home') }}">Inicio</a>
+        </nav>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

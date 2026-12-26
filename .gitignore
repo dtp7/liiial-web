@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Secretos y configuración local
+.env
+.env.*
+
+# Datos de ejecución y artefactos pesados
+instance/*
+!instance/.gitkeep
+models/*.h5
+models/*.hdf5
+models/*.keras
+static/uploads/
+*.log
+*.sqlite3
+
+# Sistema
+.DS_Store
+Thumbs.db

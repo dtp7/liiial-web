@@ -1,0 +1,118 @@
+{% extends "base.html" %}
+
+{% block title %}PielSegura · Detección temprana en lunares · LIIIAL{% endblock %}
+{% block description %}PielSegura: demostración educativa para revisar sus lunares con el método ABCDE y una orientación generada con Inteligencia Artificial. No es un diagnóstico médico.{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{{ url_for('static', filename='css/dra.css') }}">{% endblock %}
+{% block body_class %}page-tool{% endblock %}
+
+{% block content %}
+<section class="tool-hero">
+  <div class="container">
+    <p class="eyebrow"><span class="eyebrow__dot"></span> {{ lab_name }} · Demostración</p>
+    <h1>PielSegura</h1>
+    <p class="tool-hero__lead">
+      Detección temprana del cáncer de piel en lunares. Elija una o dos
+      imágenes, conozca el método ABCDE y reciba una orientación educativa.
+    </p>
+  </div>
+</section>
+
+<section class="section section--tight">
+  <div class="container tool-layout">
+    <div class="panel">
+      <h2>Cargar imágenes</h2>
+      {% if error %}
+        <div class="alert alert--error" role="alert">{{ error }}</div>
+      {% endif %}
+      <form method="post" action="{{ url_for('dra.pielsegura') }}" enctype="multipart/form-data" class="form-stack">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <label class="field-label" for="pielsegura-files">Elija una o dos imágenes (JPG, PNG o WEBP; máximo {{ max_upload_mb }} MB en total)</label>
+        <input class="file-input" id="pielsegura-files" type="file" name="files" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" multiple required>
+        <div class="form-actions">
+          <button class="btn btn--primary" type="submit">Cargar y analizar</button>
+          <a class="btn btn--secondary" href="{{ url_for('dra.pielsegura', example=1) }}">Ver ejemplo</a>
+        </div>
+      </form>
+      <p class="field-note">
+        Cada imagen se valida, se le quitan los metadatos EXIF y se guarda una
+        copia saneada con un nombre aleatorio en almacenamiento privado del
+        servidor. No se publica ni se comparte con terceros. Evite subir fotos
+        que permitan identificar a otras personas sin su permiso.
+      </p>
+    </div>
+
+    <div class="panel">
+      <h2>Resultados</h2>
+      <div aria-live="polite">
+        {% if images %}
+          <div class="results-grid">
+            {% for image in images %}
+              <article class="result-card {{ 'result-card--benign' if image.label == 'Benigno' else 'result-card--review' }}">
+                <span class="badge {{ 'badge--benign' if image.label == 'Benigno' else 'badge--review' }}">{{ image.label }}</span>
+                <img class="result-card__image" src="{{ image.preview_data_url }}" alt="Vista previa de la imagen analizada {{ loop.index }}" width="320" height="240">
+                <p>{{ image.advice }}</p>
+              </article>
+            {% endfor %}
+          </div>
+        {% else %}
+          <p class="muted">
+            Cuando cargue sus imágenes, aquí verá cada resultado con una
+            orientación general. También puede probar con las imágenes de ejemplo.
+          </p>
+        {% endif %}
+      </div>
+      <p class="disclaimer">
+        <strong>Aviso:</strong> estos resultados son educativos y no reemplazan
+        la valoración de un profesional de la salud. Si un lunar cambia de
+        tamaño, forma o color, consulte a una dermatóloga o a su médico.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container info-grid">
+    <details class="disclosure panel">
+      <summary>¿Cuándo hay que preocuparse?</summary>
+      <p>
+        Los lunares son comunes en la piel y pueden variar en color, forma y
+        tamaño. A veces conviene revisarlos. Conocer el <strong>método ABCDE</strong>
+        ayuda a identificar un posible riesgo.
+      </p>
+      <p><strong>PielSegura</strong> es su aliado en la detección temprana del cáncer de piel en lunares. Con esta demostración podrá:</p>
+      <ul class="info-list">
+        <li><strong>Evaluar sus lunares:</strong> usar el método ABCDE para identificar señales de riesgo.</li>
+        <li><strong>Comparar fotos:</strong> revisar si hay cambios en sus lunares con el paso del tiempo.</li>
+        <li><strong>Obtener una pre-evaluación:</strong> recibir una orientación inicial, que siempre debe verificar una dermatóloga.</li>
+      </ul>
+      <p>Tómese unos minutos para cuidar su piel y proteger su salud.</p>
+    </details>
+
+    <details class="disclosure panel">
+      <summary>Muestre el método ABCDE para la detección del cáncer de piel</summary>
+      <div class="table-wrap">
+        <table class="abcde-table">
+          <thead>
+            <tr>
+              <th scope="col">Letra</th>
+              <th scope="col">Significado</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for key, value in abcde_info.items() %}
+              <tr>
+                <th scope="row">{{ key }}</th>
+                <td>{{ value }}</td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      <p class="field-note">
+        Nota: esta información es solo para fines educativos y no reemplaza el
+        asesoramiento médico profesional.
+      </p>
+    </details>
+  </div>
+</section>
+{% endblock %}

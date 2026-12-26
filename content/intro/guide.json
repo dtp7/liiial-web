@@ -1,0 +1,96 @@
+{
+  "title": "Guía rápida de ciberseguridad para micro-negocios",
+  "intro": "Tres hábitos protegen la mayor parte de su vida digital: contraseñas únicas, software actualizado y verificación antes de actuar. Imprima esta guía, compártala con su equipo y revísela una vez al mes.",
+  "blocks": [
+    {
+      "icon": "key",
+      "title": "1. Contraseñas",
+      "actions": [
+        "Use una contraseña única y larga (16+ caracteres) para correo y banca.",
+        "Guarde las claves en un gestor; memorice solo la contraseña maestra.",
+        "Active verificación en dos pasos en correo, banca y redes del negocio.",
+        "Nunca comparta contraseñas ni códigos de verificación.",
+        "Cada persona del negocio debe tener su propia cuenta."
+      ],
+      "rule": "Si se puede adivinar con sus redes sociales, no es segura."
+    },
+    {
+      "icon": "refresh",
+      "title": "2. Actualizaciones",
+      "actions": [
+        "Active actualizaciones automáticas en celulares, computadoras y navegador.",
+        "Reinicie al menos una vez por semana, fuera del horario de atención.",
+        "Haga una copia de seguridad antes de una actualización grande.",
+        "Sustituya equipos o apps que ya no reciben soporte.",
+        "Desinstale apps que no usa y revise sus permisos."
+      ],
+      "rule": "Un antivirus no reemplaza un parche de seguridad."
+    },
+    {
+      "icon": "message",
+      "title": "3. Mensajes falsos",
+      "actions": [
+        "Desconfíe de la urgencia, el miedo y los premios inesperados.",
+        "No use enlaces de mensajes: entre a la app o escriba la dirección oficial.",
+        "Verifique todo cambio de cuenta bancaria por teléfono.",
+        "Nunca comparta códigos de verificación ni acceso remoto.",
+        "Si algo pasa, guarde evidencia y reporte."
+      ],
+      "rule": "Ante la duda, verifique por otro canal antes de pagar o compartir datos."
+    }
+  ],
+  "incident": {
+    "title": "Protocolo si le hackean",
+    "steps": [
+      "Aísle el equipo de internet si sospecha malware.",
+      "Cambie contraseñas desde un dispositivo limpio y cierre sesiones.",
+      "Avise al banco, a sus clientes, proveedores y equipo.",
+      "Guarde capturas y comprobantes; reporte a EcuCERT y denuncie en la Fiscalía."
+    ]
+  },
+  "monthly": {
+    "title": "Revisión mensual de 10 minutos",
+    "items": [
+      "Actualizaciones pendientes en todos los equipos.",
+      "2FA activo en correo y banca.",
+      "Accesos de personas que ya no trabajan con usted.",
+      "Prueba de restauración de una copia de seguridad.",
+      "Un caso real comentado con el equipo."
+    ]
+  },
+  "phones": {
+    "title": "Mis números oficiales",
+    "items": [
+      "Banco:",
+      "Proveedor de facturación:",
+      "Soporte técnico:",
+      "Otro contacto clave:"
+    ]
+  },
+  "parts": [
+    {
+      "slug": "prevencion",
+      "number": 1,
+      "title": "Prevención: los tres hábitos",
+      "tab_title": "Prevención",
+      "intro": "Tres hábitos protegen la mayor parte de su vida digital. Imprima esta hoja y déjela a la vista de su equipo.",
+      "summary": "Contraseñas, actualizaciones y mensajes falsos en una sola hoja.",
+      "sections": [
+        "blocks"
+      ]
+    },
+    {
+      "slug": "respuesta",
+      "number": 2,
+      "title": "Respuesta y rutina",
+      "tab_title": "Respuesta",
+      "intro": "Tenga esta hoja a mano. Si algo pasa, siga el protocolo; una vez al mes, revise la lista y confirme sus números oficiales.",
+      "summary": "Protocolo ante un incidente, revisión mensual y números oficiales.",
+      "sections": [
+        "incident",
+        "monthly",
+        "phones"
+      ]
+    }
+  ]
+}

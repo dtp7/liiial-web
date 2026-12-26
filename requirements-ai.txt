@@ -1,0 +1,7 @@
+# Dependencias opcionales del motor de IA de Dra (no se instalan solas).
+# Antes de fijar versiones, ejecute en el entorno de PythonAnywhere:
+#     pip install numpy tensorflow-cpu   (o tensorflow, según disponibilidad)
+#     pip freeze | grep -Ei 'numpy|tensorflow|keras'
+# Luego fije aquí las versiones exactas que funcionaron en ese servidor:
+# numpy==...
+# tensorflow-cpu==...

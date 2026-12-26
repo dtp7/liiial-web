@@ -1,0 +1,26 @@
+[
+  {
+    "name": "Instagram",
+    "label": "Silensial en Instagram",
+    "handle": "@silensial",
+    "href": "https://www.instagram.com/silensial/"
+  },
+  {
+    "name": "Telegram",
+    "label": "Silensial en Telegram",
+    "handle": "t.me/silensial",
+    "href": "https://t.me/silensial"
+  },
+  {
+    "name": "TikTok",
+    "label": "Silensial en TikTok",
+    "handle": "@silensial",
+    "href": "https://www.tiktok.com/@silensial"
+  },
+  {
+    "name": "Mastodon",
+    "label": "Silensial en Mastodon",
+    "handle": "@silensial@masto.ai",
+    "href": "https://masto.ai/@silensial"
+  }
+]

@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0000A3">
+  <title>{% block title %}LIIIAL · Tecnología inteligente para la sociedad{% endblock %}</title>
+  <meta name="description" content="{% block description %}Laboratorio de Inteligencia Artificial (LIIIAL): tecnología inteligente, PielSegura, Dra, investigación en energía y ciberseguridad fácil para personas y negocios.{% endblock %}">
+  <link rel="icon" type="image/png" href="{{ url_for('static', filename='brand/favicon-96.png') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/base.css') }}">
+  {% block extra_css %}{% endblock %}
+</head>
+<body class="{% block body_class %}{% endblock %}">
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+  {# En la portada, los enlaces que llevan a otra página abren en una pestaña nueva
+     (petición del proyecto). Se omite el enlace a la página actual y los mailto:
+     porque no cambian de contexto. rel="noopener noreferrer" evita la fuga de
+     referencia y el acceso a window.opener (HTML Living Standard / OWASP). #}
+  {% set home_page = request.endpoint == 'web.home' %}
+
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="brand" href="{{ url_for('web.home') }}" aria-label="LIIIAL, ir al inicio">
+        <img class="brand__logo" src="{{ url_for('static', filename='brand/liiial-logo.png') }}" alt="" width="720" height="167" decoding="async">
+      </a>
+      <nav class="site-nav" aria-label="Navegación principal">
+        <a href="{{ url_for('web.home') }}"{% if request.endpoint == 'web.home' %} aria-current="page"{% endif %}>Inicio</a>
+        <a href="{{ url_for('dra.pielsegura') }}"{% if request.endpoint == 'dra.pielsegura' %} aria-current="page"{% elif home_page %} target="_blank" rel="noopener noreferrer"{% endif %}>PielSegura{% if home_page %}<span class="sr-only"> (se abre en una ventana nueva)</span>{% endif %}</a>
+        <a href="{{ url_for('dra.dra') }}"{% if request.endpoint == 'dra.dra' %} aria-current="page"{% elif home_page %} target="_blank" rel="noopener noreferrer"{% endif %}>Dra{% if home_page %}<span class="sr-only"> (se abre en una ventana nueva)</span>{% endif %}</a>
+        <a href="{{ url_for('intro.home') }}"{% if request.blueprint == 'intro' %} aria-current="page"{% elif home_page %} target="_blank" rel="noopener noreferrer"{% endif %}>Aprenda{% if home_page %}<span class="sr-only"> (se abre en una ventana nueva)</span>{% endif %}</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido" class="site-main">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <div class="flash-stack" role="status">
+          {% for category, message in messages %}
+            <div class="flash flash--{{ category }}">{{ message }}</div>
+          {% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <div class="site-footer__brand">
+        <img class="site-footer__logo" src="{{ url_for('static', filename='brand/liiial-logo.png') }}" alt="Laboratorio de Inteligencia Artificial (LIIIAL)" width="720" height="167" decoding="async">
+        <p>Laboratorio de Inteligencia Artificial (LIIIAL): tecnología inteligente para la sociedad.</p>
+        <p><a href="{{ url_for('web.privacy') }}"{% if home_page %} target="_blank" rel="noopener noreferrer"{% endif %}>Privacidad y uso responsable{% if home_page %}<span class="sr-only"> (se abre en una ventana nueva)</span>{% endif %}</a></p>
+      </div>
+
+      <div class="site-footer__social">
+        <p class="site-footer__title">Siga a Silensial</p>
+        <ul class="social-links" aria-label="Redes sociales de Silensial">
+          {% for link in social_links %}
+            <li><a href="{{ link.href }}" target="_blank" rel="noopener noreferrer">{{ link.name }}<span class="sr-only">: {{ link.label }} (se abre en una ventana nueva)</span></a></li>
+          {% endfor %}
+        </ul>
+
+        <p class="site-footer__title">Laboratorio LIIIAL</p>
+        <ul class="social-links" aria-label="Redes sociales de LIIIAL">
+          {% for link in liiial_social_links %}
+            <li><a href="{{ link.href }}" target="_blank" rel="noopener noreferrer">{{ link.name }}<span class="sr-only">: {{ link.label }} (se abre en una ventana nueva)</span></a></li>
+          {% endfor %}
+          <li><a href="mailto:{{ contact_email }}">Correo</a></li>
+        </ul>
+        <p>Escríbanos a <a href="mailto:{{ contact_email }}">{{ contact_email }}</a></p>
+      </div>
+
+      <div class="site-footer__meta">
+        <p>Hecho en Ecuador · Laboratorio de Inteligencia Artificial (LIIIAL)</p>
+        <nav aria-label="Enlaces del pie de página">
+          <a href="{{ url_for('web.home') }}">Inicio</a>
+          <a href="{{ url_for('dra.pielsegura') }}"{% if home_page %} target="_blank" rel="noopener noreferrer"{% endif %}>PielSegura{% if home_page %}<span class="sr-only"> (se abre en una ventana nueva)</span>{% endif %}</a>
+          <a href="{{ url_for('dra.dra') }}"{% if home_page %} target="_blank" rel="noopener noreferrer"{% endif %}>Dra{% if home_page %}<span class="sr-only"> (se abre en una ventana nueva)</span>{% endif %}</a>
+          <a href="{{ url_for('intro.home') }}"{% if home_page %} target="_blank" rel="noopener noreferrer"{% endif %}>Intro{% if home_page %}<span class="sr-only"> (se abre en una ventana nueva)</span>{% endif %}</a>
+          <a href="{{ url_for('web.privacy') }}"{% if home_page %} target="_blank" rel="noopener noreferrer"{% endif %}>Privacidad{% if home_page %}<span class="sr-only"> (se abre en una ventana nueva)</span>{% endif %}</a>
+        </nav>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

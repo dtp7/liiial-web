@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+
+{% block title %}Dra · Analizador educativo de lunares · LIIIAL{% endblock %}
+{% block description %}Dra: demostración educativa del Laboratorio LIIIAL que analiza una imagen de lunar con Inteligencia Artificial. No sustituye un diagnóstico médico.{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{{ url_for('static', filename='css/dra.css') }}">{% endblock %}
+{% block body_class %}page-tool{% endblock %}
+
+{% block content %}
+<section class="tool-hero">
+  <div class="container">
+    <p class="eyebrow"><span class="eyebrow__dot"></span> {{ lab_name }} · Demostración</p>
+    <h1>Dra</h1>
+    <p class="tool-hero__lead">
+      Analizador educativo de imágenes de lunares. Suba una foto y un modelo de
+      Inteligencia Artificial estimará si la lesión parece benigna o si conviene
+      revisarla con un profesional.
+    </p>
+  </div>
+</section>
+
+<section class="section section--tight">
+  <div class="container tool-layout">
+    <div class="panel">
+      <h2>Analizar una imagen</h2>
+      {% if error %}
+        <div class="alert alert--error" role="alert">{{ error }}</div>
+      {% endif %}
+      <form method="post" action="{{ url_for('dra.dra') }}" enctype="multipart/form-data" class="form-stack">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <label class="field-label" for="dra-file">Imagen del lunar (JPG, PNG o WEBP; máximo {{ max_upload_mb }} MB)</label>
+        <input class="file-input" id="dra-file" type="file" name="file" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" required>
+        <button class="btn btn--primary" type="submit">Subir y analizar</button>
+      </form>
+      <p class="field-note">
+        La imagen se valida, se le quitan los metadatos EXIF y se guarda una
+        copia saneada con un nombre aleatorio en almacenamiento privado del
+        servidor. No se publica ni se comparte con terceros. Evite subir fotos
+        que identifiquen a otras personas.
+      </p>
+
+      <details class="disclosure">
+        <summary>¿Cómo funciona Dra?</summary>
+        <p>
+          Dra utiliza un modelo de Inteligencia Artificial entrenado para
+          clasificar imágenes de lunares en dos categorías: aspecto benigno o
+          conveniencia de revisión. La respuesta es una orientación educativa,
+          no un diagnóstico.
+        </p>
+      </details>
+    </div>
+
+    <div class="panel panel--result">
+      <h2>Resultado</h2>
+      <div aria-live="polite">
+        {% if result %}
+          {% if result.label == 'Benigno' %}
+            <div class="result-card result-card--benign">
+              <span class="badge badge--benign">{{ result.label }}</span>
+              <img class="result-card__image" src="{{ result.preview_data_url }}" alt="Vista previa de la imagen analizada" width="320" height="240">
+              <p>{{ result.advice }}</p>
+            </div>
+          {% else %}
+            <div class="result-card result-card--review">
+              <span class="badge badge--review">{{ result.label }}</span>
+              <img class="result-card__image" src="{{ result.preview_data_url }}" alt="Vista previa de la imagen analizada" width="320" height="240">
+              <p>{{ result.advice }}</p>
+            </div>
+          {% endif %}
+        {% else %}
+          <p class="muted">
+            Aquí verá la clase estimada y una orientación general cuando analice
+            una imagen.
+          </p>
+        {% endif %}
+      </div>
+
+      <p class="disclaimer">
+        <strong>Aviso:</strong> esta herramienta es educativa y no reemplaza la
+        valoración de un profesional de la salud. Si un lunar cambia de tamaño,
+        forma o color, consulte a una dermatóloga o a su médico.
+      </p>
+    </div>
+  </div>
+</section>
+{% endblock %}
