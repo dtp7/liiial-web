@@ -64,10 +64,11 @@ Configuración:
 - Para pruebas o integraciones se puede asignar cualquier objeto con
   `predict(image) -> str` a `app.config["DRA_PREDICTOR"]`.
 
-El modelo `.h5` no se versiona (está en `.gitignore`); súbalo por separado en
-PythonAnywhere. `models/labels.txt` sí se versiona como referencia. Las
-versiones exactas de TensorFlow/Keras se deben capturar en PythonAnywhere antes
-de fijar `requirements-ai.txt`.
+El modelo `.h5` no se versiona (está en `.gitignore`); se recomienda publicarlo
+como asset de un GitHub Release y verificar su SHA-256 al desplegarlo (ver
+`docs/MODEL_MANAGEMENT.md` y `models/README.md`). `models/labels.txt` sí se
+versiona como referencia. Las versiones exactas de TensorFlow/Keras se deben
+capturar en PythonAnywhere antes de fijar `requirements-ai.txt`.
 
 ## Imágenes y privacidad
 

@@ -144,6 +144,8 @@ Checklist mínimo (detallado en `DEPLOY_PYTHONANYWHERE.md`):
       la cuenta del proyecto.
 - [ ] `DRA_MODEL_PATH` apuntando al archivo real si se usa el modelo.
 - [ ] Revisar que `.env`, `instance/` y `models/*.h5` no estén en Git.
+- [ ] Verificar el SHA-256 del modelo descargado desde GitHub Releases (ver
+      `docs/MODEL_MANAGEMENT.md`).
 - [ ] Ejecutar `pytest -q` localmente tras cualquier cambio.
 - [ ] No editar plantillas con estilos/scripts en línea ni agregar CDNs.
 

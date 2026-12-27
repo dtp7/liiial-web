@@ -67,7 +67,7 @@ liiial_web/
 │   ├── brand/                  # logos LIIIAL y Silensial, favicon-96
 │   ├── fonts/montserrat/       # woff2 + licencia OFL
 │   └── images/                 # ejemplos DRA y logos de aliados
-├── models/                     # labels.txt; modelo .h5 ignorado por Git
+├── models/                     # labels.txt, README y SHA-256; modelo .h5 ignorado por Git
 ├── instance/                   # .gitkeep; dra_uploads/ ignorado por Git
 ├── tests/
 │   ├── conftest.py             # app, client, StubPredictor y csrf_token

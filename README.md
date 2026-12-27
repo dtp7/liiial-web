@@ -13,8 +13,11 @@ quedan intactos como respaldo.
 - Pruebas locales: **97 passed** (`pytest -q`) con Python 3.14.2, Flask 3.1.3
   y Pillow 13.0.0.
 - Sin secretos en el repositorio, sin CDN externos y con CSP estricta.
-- Pendiente de decisión del equipo: licencia del código y versiones exactas de
-  TensorFlow/Keras que use PythonAnywhere (ver `docs/DEPLOY_PYTHONANYWHERE.md`).
+- Código publicado bajo **GPL-3.0-or-later** (ver `LICENSE`) en
+  https://github.com/dtp7/liiial-web.
+- Pendiente de validar en PythonAnywhere: versiones exactas de TensorFlow/Keras
+  y publicación del modelo `.h5` como artefacto de release (ver
+  `docs/MODEL_MANAGEMENT.md`).
 
 ## Inicio rápido (Windows / PowerShell)
 
@@ -109,6 +112,8 @@ Detalles y riesgos residuales en `docs/SECURITY.md`.
 - `docs/ARCHITECTURE.md` — estructura, blueprints, configuración y flujos.
 - `docs/SECURITY.md` — controles, amenazas y checklist de despliegue.
 - `docs/DEPLOY_PYTHONANYWHERE.md` — guía paso a paso para PythonAnywhere.
+- `docs/MODEL_MANAGEMENT.md` — gestión del modelo `.h5` como artefacto,
+  verificación SHA-256, estándares y perfiles responsables.
 - `docs/SHARING_AND_OWNERSHIP.md` — contenido compartible, propiedad y
   publicación futura con `git subtree split`.
 - `docs/BRAND_AND_TONE.md` — identidad visual y guía de estilo en español.
@@ -128,7 +133,8 @@ liiial_web/
 ├── content/intro/        # módulos, guía y redes en JSON UTF-8
 ├── templates/            # base.html principal, web/, dra/, intro/
 ├── static/               # css/, js/, brand/, fonts/, images/
-├── models/               # labels.txt y .h5 ignorado por Git
+├── LICENSE               # GNU GPL v3.0 o posterior (GPL-3.0-or-later)
+├── models/               # labels.txt, README con SHA-256; .h5 ignorado por Git
 ├── instance/             # .gitkeep; dra_uploads/ privado ignorado por Git
 ├── tests/                # conftest.py compartido + web/, dra/, intro/
 ├── scripts/              # export_intro_content.py (migración única)
@@ -149,6 +155,23 @@ liiial_web/
   controlados.
 - `tests/intro/` (44 pruebas): los 28 checks migrados de Intro (el check de `/`
   se adaptó a la nueva portada) más 16 pruebas de validación del contenido JSON.
+
+## Licencia
+
+El código de `liiial_web` se publica bajo la **GNU General Public License,
+versión 3.0 o posterior** (`GPL-3.0-or-later`; texto completo en `LICENSE`),
+siguiendo la recomendación de la FSF de permitir el uso de versiones posteriores
+de la licencia. Esto cubre el código Python, las plantillas y los estilos
+propios.
+
+Quedan fuera de esa licencia, con sus propias condiciones:
+
+- la fuente **Montserrat**, bajo SIL Open Font License 1.1
+  (`static/fonts/montserrat/OFL.txt`);
+- los logos, marcas y contenidos de aliados o de Silensial;
+- los pesos del modelo de IA (`models/*.h5`), que se gestionan como artefacto
+  aparte y deben tener su propia declaración de licencia y procedencia
+  (`docs/MODEL_MANAGEMENT.md`).
 
 ## Origen y respaldo
 

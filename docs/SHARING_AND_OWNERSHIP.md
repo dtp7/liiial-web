@@ -9,13 +9,15 @@
 - **Intro** es la experiencia educativa de Silensial para personas y
   micro-negocios.
 
-La licencia del código de la aplicación no se definió en esta fase: no se
-agregó un archivo `LICENSE` para no inventar condiciones legales. Antes de
-publicar el repositorio o transferirlo, las partes deben acordar la licencia.
-Las dependencias y recursos usados son de código abierto o de uso gratuito:
-Flask, Pillow, pytest, Montserrat (SIL Open Font License, ver
-`static/fonts/montserrat/OFL.txt`) y las imágenes/logo aportados por el
-proyecto.
+El código de la aplicación se distribuye bajo la **GNU General Public License
+v3.0 o posterior** (`GPL-3.0-or-later`, ver `LICENSE`): permite usar, estudiar,
+modificar y redistribuir el código, también comercialmente, siempre que las
+obras derivadas se compartan bajo la misma licencia y se conserve la atribución.
+Los pesos del modelo no se versionan en Git; su licencia y gestión se documentan
+por separado en `docs/MODEL_MANAGEMENT.md`. Las dependencias y recursos usados
+son de código abierto o de uso gratuito: Flask, Pillow, pytest, Montserrat (SIL
+Open Font License, ver `static/fonts/montserrat/OFL.txt`) y las imágenes/logo
+aportados por el proyecto, que conservan las condiciones de sus titulares.
 
 ## Qué se puede compartir de Intro sin exponer código
 
@@ -115,7 +117,8 @@ objetivo de esta fase es un solo servidor y un solo despliegue.
 4. Confirmar y subir solo cuando el equipo lo decida; esta entrega no hizo
    commits ni push.
 5. Para publicar una app o el contenido, usar las ramas de `git subtree split`
-   descritas arriba.
+   descritas arriba. El repositorio principal es público bajo GPL-3.0-or-later
+   en https://github.com/dtp7/liiial-web.
 
 ## Contacto y soporte
 

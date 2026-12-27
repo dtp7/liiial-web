@@ -5,19 +5,31 @@ PythonAnywhere. Sustituya `USUARIO` por su usuario real.
 
 ## 1. Preparar el código
 
-Suba la carpeta `liiial_web` a `/home/USUARIO/liiial_web` (por ejemplo con
-Git, `scp` o el cargador de archivos). **No suba** `.venv/`, `.env`,
-`instance/dra_uploads/` ni el modelo `.h5` si lo administra aparte.
-
-En una consola de PythonAnywhere:
+El repositorio público del proyecto es
+`https://github.com/dtp7/liiial-web` (licencia GPL-3.0-or-later). En una consola
+de PythonAnywhere clone con HTTPS sin necesidad de credenciales y cree el
+entorno virtual:
 
 ```bash
-cd /home/USUARIO/liiial_web
+cd /home/USUARIO
+git clone https://github.com/dtp7/liiial-web.git liiial_web
+cd liiial_web
 python3 --version
 python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
 ```
+
+**No suba** ni versione `.venv/`, `.env`, `instance/dra_uploads/` ni el modelo
+`.h5` (todos están en `.gitignore`). Para actualizar el código más adelante:
+
+```bash
+cd /home/USUARIO/liiial_web
+git pull --ff-only
+```
+
+Si prefiere no usar Git, suba la carpeta por `scp` o el cargador de archivos;
+el mapeo de estáticos y el WSGI son los mismos.
 
 Python 3.10 o superior es suficiente; el proyecto se probó localmente con
 Python 3.14.2, Flask 3.1.3 y Pillow 13.0.0. Si PythonAnywhere ofrece una
@@ -33,10 +45,22 @@ pytest -q
 El sitio arranca y funciona sin TensorFlow/Keras. Dra y PielSegura responderán
 503 con un mensaje claro hasta que el motor y el modelo estén disponibles.
 
-1. Coloque el modelo en
-   `/home/USUARIO/liiial_web/models/keras_model_20260122_3c-100xc-Aug.h5`
-   (el `.h5` está ignorado por Git). El archivo `models/labels.txt` sí se
-   versiona.
+1. El modelo `.h5` está ignorado por Git y se recomienda publicarlo como
+   **asset de un GitHub Release** (no en la rama `main`). El procedimiento,
+   estándares y perfiles responsables están en `docs/MODEL_MANAGEMENT.md`; el
+   SHA-256 vigente está en `models/README.md`. Cuando exista el release:
+
+   ```bash
+   cd /home/USUARIO/liiial_web
+   mkdir -p models
+   curl -fL -o models/keras_model_20260122_3c-100xc-Aug.h5 \
+     "https://github.com/dtp7/liiial-web/releases/download/<TAG>/keras_model_20260122_3c-100xc-Aug.h5"
+   echo "df1ae753d7a89471f444fb9962857b8ad65fd361ffef09cda81051ef5e7d2bbf  models/keras_model_20260122_3c-100xc-Aug.h5" | sha256sum -c -
+   ```
+
+   Si todavía no hay release, puede subirlo una vez desde el panel de archivos
+   de PythonAnywhere a `/home/USUARIO/liiial_web/models/` y comprobar el mismo
+   SHA-256. `models/labels.txt` y `models/README.md` sí vienen versionados.
 2. En el entorno virtual instale versiones compatibles de NumPy y
    TensorFlow/Keras para la versión de Python del servidor. **No hay versiones
    fijadas en el repositorio** porque deben validarse en PythonAnywhere; captura
